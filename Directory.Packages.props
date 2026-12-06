@@ -5,7 +5,7 @@
          transitive package into a direct dependency in the .nuspec, and consumers would get those versions forced. -->
     <CentralPackageTransitivePinningEnabled Condition="'$(IsPackable)' != 'true'">true</CentralPackageTransitivePinningEnabled>
     <!-- Stay on the major that matches the target framework (net10.0 -> 10.x). -->
-    <MicrosoftExtensionsVersion>10.0.15</MicrosoftExtensionsVersion>
+    <MicrosoftExtensionsVersion>11.0.0</MicrosoftExtensionsVersion>
     <MicrosoftExtensionsTestingVersion>10.11.1</MicrosoftExtensionsTestingVersion>
   </PropertyGroup>
 
