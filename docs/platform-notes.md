@@ -10,6 +10,7 @@ relying on an entry after a major runtime or operating-system update.
 | Behavior | Windows | Linux | macOS | What Viga does |
 | --- | --- | --- | --- | --- |
 | A slow handler on the system thread overflows the system buffer | Yes: with a 20 ms handler, 60 of 1,500 new files were reported | — | — | `FileWatcher` only filters and queues on the system thread; handlers run one at a time on a background task. All 1,500 are reported |
+| A burst of 1,000 new files with the largest buffer (64 KB), handlers on their own task | Locally, 2 CPUs: all reported, 3 of 3 runs. GitHub-hosted runner: the system overflowed (110 reported, one watcher error) | — | — | The overflow is raised as `Error`, as documented. The test of this case is skipped on GitHub Actions |
 | A rename arrives as `Deleted` plus `Created` | No | No | Sometimes | Tests accept the split rename on macOS |
 | A new file is reported as created again after later writes | Never | Never | Written again 2 s after creation: 8 of 8 rounds; 10 s: 5 of 8; 30 s and 60 s: none. In a burst, about one file in eight | `CreatedEntries` drops a repeated `Created` until a `Deleted` or `Renamed`, for a minute after the last report |
 | Content created at once in a new subdirectory (`IncludeSubdirectories`) | Reported | Missed: 50 of 50 rounds for a file written into a directory created inside a new directory | Reported | On Linux, each new directory is listed right after .NET starts watching it, as inotify(7) advises; what is found is reported as `Created` |

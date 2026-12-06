@@ -215,8 +215,10 @@ public sealed class FileWatcherParentTests : IDisposable
             watcher.Error += (_, _) => Interlocked.Increment(ref errors);
             watcher.Start();
 
+            // One thread per participant: the barrier needs all 8 waiting at once, which Parallel.ForAsync only
+            // gives on 8 or more processors (it deadlocked on 2- and 4-core CI runners).
             using var start = new Barrier(8);
-            await Parallel.ForAsync(0, 8, (index, _) =>
+            await Task.WhenAll(Enumerable.Range(0, 8).Select(index => Task.Factory.StartNew(() =>
             {
                 start.SignalAndWait(TestContext.Current.CancellationToken);
                 if (index % 2 == 0)
@@ -227,9 +229,7 @@ public sealed class FileWatcherParentTests : IDisposable
                 {
                     watcher.OnParentEvent(new FileSystemEventArgs(WatcherChangeTypes.Deleted, Parent, Name));
                 }
-
-                return ValueTask.CompletedTask;
-            });
+            }, TestContext.Current.CancellationToken, TaskCreationOptions.LongRunning, TaskScheduler.Default)));
             await watcher.WhenQueueHandledAsync();
 
             errors.ShouldBe(1, $"round {round}");
