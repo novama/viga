@@ -73,7 +73,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
-    timeout-minutes: 30
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -87,5 +87,6 @@ jobs:
       - name: Build, test and pack
         uses: novama/gh-actions/dotnet-build@v1 # first-party: moving major tag
         with:
+          test-timeout: 10m # a hung test fails here, not at the job timeout
           macos-brew-packages: libavif
           pack: ${{ matrix.os == needs.plan.outputs.primary }}
