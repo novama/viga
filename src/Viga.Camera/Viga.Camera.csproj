@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Title>Viga.Camera</Title>
+    <Description>Camera capture without UI on Windows, Linux and macOS, built on OpenCvSharp: list cameras, receive frames, take pictures, record video, and notice a disconnected camera.</Description>
+    <PackageTags>utilities;camera;webcam;capture;video;recording;opencv;opencvsharp</PackageTags>
+  </PropertyGroup>
+
+  <!-- Only the managed wrapper: the native runtime depends on the operating system, so applications add it. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="OpenCvSharp4" />
+  </ItemGroup>
+
+</Project>

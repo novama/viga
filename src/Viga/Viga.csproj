@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Title>Viga</Title>
+    <Description>Core building blocks for .NET applications: results, extensions and common primitives.</Description>
+    <PackageTags>utilities;result;extensions</PackageTags>
+  </PropertyGroup>
+
+</Project>

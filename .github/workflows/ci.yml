@@ -1,0 +1,91 @@
+# =============================================================================
+# CI
+#
+# Purpose:  Build and test every package on the enabled operating systems, and
+#           pack them once (pack runs package validation).
+# Triggers: pull requests, pushes to main, manual runs.
+# Requires: nothing beyond the read-only token. Optional repository variables
+#           choose when each operating system runs:
+#             CI_LINUX, CI_WINDOWS, CI_MACOS = always | main | off
+#           Unset: Linux and Windows always, macOS main. A manual run uses its
+#           checkboxes instead of the variables.
+# Notes:    From novama/gh-actions examples/dotnet-library/ci.yml. The OpenCvSharp
+#           macOS runtimes link libavif from Homebrew, so macOS installs it
+#           first (docs/platform-notes.md). Branch protection should require only
+#           the operating systems that run on pull requests.
+# =============================================================================
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      linux:
+        description: Build and test on Linux
+        type: boolean
+        default: true
+      windows:
+        description: Build and test on Windows
+        type: boolean
+        default: true
+      macos:
+        description: Build and test on macOS
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    name: Choose operating systems
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 5
+    outputs:
+      runners: ${{ steps.choose.outputs.runners }}
+      count: ${{ steps.choose.outputs.count }}
+      primary: ${{ steps.choose.outputs.primary }}
+    steps:
+      - name: Choose operating systems
+        id: choose
+        uses: novama/gh-actions/choose-runners@v1 # first-party: moving major tag
+        with:
+          # A manual run follows its checkboxes; other events follow the variables.
+          linux: ${{ github.event_name == 'workflow_dispatch' && (inputs.linux && 'always' || 'off') || vars.CI_LINUX || 'always' }}
+          windows: ${{ github.event_name == 'workflow_dispatch' && (inputs.windows && 'always' || 'off') || vars.CI_WINDOWS || 'always' }}
+          macos: ${{ github.event_name == 'workflow_dispatch' && (inputs.macos && 'always' || 'off') || vars.CI_MACOS || 'main' }}
+
+  build:
+    name: Build and test (${{ matrix.os }})
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.plan.outputs.runners) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # MinVer needs the history and tags
+          persist-credentials: false
+
+      - name: Build, test and pack
+        uses: novama/gh-actions/dotnet-build@v1 # first-party: moving major tag
+        with:
+          macos-brew-packages: libavif
+          pack: ${{ matrix.os == needs.plan.outputs.primary }}

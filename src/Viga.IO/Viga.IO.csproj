@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Title>Viga.IO</Title>
+    <Description>File and stream utilities for .NET: checksums, portable file names and paths, file availability, stream reading and file-system watching.</Description>
+    <PackageTags>utilities;io;checksum;adler32;crc16;filesystem;filewatcher;path</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+</Project>

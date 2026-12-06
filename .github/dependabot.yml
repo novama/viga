@@ -1,0 +1,36 @@
+# =============================================================================
+# Dependabot
+#
+# Purpose:  Weekly pull requests for NuGet packages and GitHub Actions.
+# Notes:    Microsoft.Extensions stays on the major that matches the target
+#           framework (net10.0 -> 10.x), so its major updates are ignored.
+#           Every update waits 7 days after its release (cooldown), so a bad
+#           or compromised release is usually caught first.
+# =============================================================================
+
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      microsoft-extensions:
+        patterns: ['Microsoft.Extensions.*']
+      testing:
+        patterns: ['xunit*', 'Shouldly', 'Microsoft.Testing.*']
+    ignore:
+      - dependency-name: 'Microsoft.Extensions.*'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ['*']

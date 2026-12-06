@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Title>Viga.Logging</Title>
+    <Description>Logging settings that bind from configuration (console, file, Loki) and redaction of sensitive data, independent of the logging library.</Description>
+    <PackageTags>utilities;logging;settings;redaction;sensitive;loki</PackageTags>
+  </PropertyGroup>
+
+</Project>
