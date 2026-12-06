@@ -1,0 +1,57 @@
+# =============================================================================
+# Release
+#
+# Purpose:  Publish ONE package to nuget.org when its tag is pushed, and create
+#           the GitHub release with the notes from the package's CHANGELOG.
+#           Tag format: <PackageId>/v<semver>, for example Viga.IO/v1.1.0.
+# Triggers: pushes of tags matching */v*.
+# Requires: - nuget.org Trusted Publishing policy for this repository, workflow
+#             file release.yml and environment "nuget".
+#           - Repository variable NUGET_USER: the nuget.org account name.
+#           - Environment "nuget" (add required reviewers once more than one
+#             person can push tags).
+# Notes:    From novama/gh-actions examples/dotnet-library/release.yml.
+# =============================================================================
+
+name: Release
+
+on:
+  push:
+    tags:
+      - '*/v*'
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    name: Publish ${{ github.ref_name }}
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: write # create the GitHub release
+      id-token: write # OIDC token for nuget.org Trusted Publishing
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # MinVer needs the history and tags
+          persist-credentials: false
+
+      - name: Build and test
+        uses: novama/gh-actions/dotnet-build@v1 # first-party: moving major tag
+        with:
+          test-timeout: 10m # a hung test fails here, not at the job timeout
+
+      - name: Publish the package
+        uses: novama/gh-actions/nuget-release@v1 # first-party: moving major tag
+        with:
+          package-pattern: '^Viga(\.[A-Za-z]+)*$'
+          nuget-user: ${{ vars.NUGET_USER }}

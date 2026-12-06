@@ -1,0 +1,11 @@
+<Project>
+  <!-- Every packable project must ship its own README.md and CHANGELOG.md. -->
+  <Target Name="EnsurePackageDocumentation"
+          BeforeTargets="Build"
+          Condition="'$(IsPackable)' == 'true'">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)/README.md')"
+           Text="$(MSBuildProjectName) is packable but has no README.md next to its project file." />
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)/CHANGELOG.md')"
+           Text="$(MSBuildProjectName) is packable but has no CHANGELOG.md next to its project file." />
+  </Target>
+</Project>

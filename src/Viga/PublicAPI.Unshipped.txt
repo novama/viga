@@ -1,0 +1,570 @@
+#nullable enable
+~override Viga.Time.DateRange.Equals(object obj) -> bool
+const Viga.Security.RandomGenerator.AlphabeticCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" -> string!
+const Viga.Security.RandomGenerator.AlphanumericCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789" -> string!
+const Viga.Security.RandomGenerator.NumericCharacters = "0123456789" -> string!
+const Viga.Text.EncodingNames.Ascii = "ascii" -> string!
+const Viga.Text.EncodingNames.Unicode = "unicode" -> string!
+const Viga.Text.EncodingNames.Utf16 = "utf-16" -> string!
+const Viga.Text.EncodingNames.Utf32 = "utf-32" -> string!
+const Viga.Text.EncodingNames.Utf8 = "utf-8" -> string!
+const Viga.Time.DateTimeFormats.DateTime12 = "yyyy-MM-dd hh':'mm':'ss tt" -> string!
+const Viga.Time.DateTimeFormats.DateTime24 = "yyyy-MM-dd HH':'mm':'ss" -> string!
+const Viga.Time.DateTimeFormats.FileNameTimestamp = "yyyyMMdd_HHmmss" -> string!
+const Viga.Time.DateTimeFormats.ShortDate = "yyyy-MM-dd" -> string!
+const Viga.Time.DateTimeFormats.ShortTime12 = "hh':'mm tt" -> string!
+const Viga.Time.DateTimeFormats.ShortTime24 = "HH':'mm" -> string!
+Viga.AppInfo
+Viga.AppInfo.AppInfo(System.Reflection.Assembly! assembly) -> void
+Viga.AppInfo.Assembly.get -> System.Reflection.Assembly!
+Viga.AppInfo.AssemblyName.get -> string!
+Viga.AppInfo.BasePath.get -> string!
+Viga.AppInfo.Company.get -> string!
+Viga.AppInfo.Copyright.get -> string!
+Viga.AppInfo.Description.get -> string!
+Viga.AppInfo.DotNetVersion.get -> string!
+Viga.AppInfo.GetVersion(int parts) -> string!
+Viga.AppInfo.ProcessName.get -> string!
+Viga.AppInfo.ProductName.get -> string!
+Viga.AppInfo.SemanticVersion.get -> string!
+Viga.AppInfo.Version.get -> System.Version!
+Viga.AppInfo.VersionString.get -> string!
+Viga.Collections.ArrayExtensions
+Viga.Collections.ArrayExtensions.extension<T>(T[]!)
+Viga.Collections.ArrayExtensions.extension<T>(T[]!).Combine(int sourceOffset, int sourceCount, T[]! other, int otherOffset, int otherCount) -> T[]!
+Viga.Collections.ArrayExtensions.extension<T>(T[]!).Combine(params System.ReadOnlySpan<T[]!> others) -> T[]!
+Viga.Collections.ArrayExtensions.extension<T>(T[]!).Copy(int startIndex, int length) -> T[]!
+Viga.Collections.ArrayExtensions.extension<T>(T[]!).IndexOfSequence(T[]! sequenceToFind) -> int
+Viga.Collections.ArrayExtensions.extension<T>(T[]!).IndexOfSequence(T[]! sequenceToFind, int startIndex) -> int
+Viga.Collections.ArrayExtensions.extension<T>(T[]!).IndexOfSequence(T[]! sequenceToFind, int startIndex, int length) -> int
+Viga.Collections.ArrayExtensions.extension<T>(T[]!).ThrowIfRangeInvalid(int startIndex, int length, string? startIndexName = null, string? lengthName = null) -> void
+Viga.Collections.ArrayExtensions.extension<T>(T[]?)
+Viga.Collections.ArrayExtensions.extension<T>(T[]?).CompareTo(int sourceOffset, T[]? other, int otherOffset, int count) -> int
+Viga.Collections.ArrayExtensions.extension<T>(T[]?).CompareTo(T[]? other) -> int
+Viga.Collections.ArrayExtensions.extension<T>(T[]?).CompareTo(T[]? other, bool orderIsImportant) -> int
+Viga.Collections.DictionaryExtensions
+Viga.Collections.DictionaryExtensions.extension<TKey, TValue>(System.Collections.Generic.IDictionary<TKey, TValue>!)
+Viga.Collections.DictionaryExtensions.extension<TKey, TValue>(System.Collections.Generic.IDictionary<TKey, TValue>!).AddOrUpdate(TKey key, System.Func<TKey, TValue>! addValueFactory, System.Func<TKey, TValue, TValue>! updateValueFactory) -> TValue
+Viga.Collections.DictionaryExtensions.extension<TKey, TValue>(System.Collections.Generic.IDictionary<TKey, TValue>!).AddOrUpdate(TKey key, TValue addValue, System.Func<TKey, TValue, TValue>! updateValueFactory) -> TValue
+Viga.Collections.DictionaryExtensions.extension<TKey, TValue>(System.Collections.Generic.IDictionary<TKey, TValue>!).GetOrAdd(TKey key, System.Func<TKey, TValue>! valueFactory) -> TValue
+Viga.Collections.DictionaryExtensions.extension<TKey, TValue>(System.Collections.Generic.IDictionary<TKey, TValue>!).GetOrAdd(TKey key, TValue value) -> TValue
+Viga.Collections.DictionaryExtensions.extension<TKey, TValue>(System.Collections.Generic.IDictionary<TKey, TValue>!).GetOrDefault(TKey key) -> TValue?
+Viga.Collections.DictionaryExtensions.extension<TKey, TValue>(System.Collections.Generic.IDictionary<TKey, TValue>!).GetOrDefault(TKey key, System.Func<TKey, TValue>! defaultValueFactory) -> TValue
+Viga.Collections.DictionaryExtensions.extension<TKey, TValue>(System.Collections.Generic.IDictionary<TKey, TValue>!).Merge(bool overwriteExisting, params System.ReadOnlySpan<System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>!> others) -> System.Collections.Generic.Dictionary<TKey, TValue>!
+Viga.Collections.DictionaryExtensions.extension<TKey, TValue>(System.Collections.Generic.IDictionary<TKey, TValue>!).Merge(params System.ReadOnlySpan<System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>!> others) -> System.Collections.Generic.Dictionary<TKey, TValue>!
+Viga.Collections.EnumerableExtensions
+Viga.Collections.EnumerableExtensions.extension<T>(System.Collections.Generic.IEnumerable<T>!)
+Viga.Collections.EnumerableExtensions.extension<T>(System.Collections.Generic.IEnumerable<T>!).Majority() -> T?
+Viga.Collections.EnumerableExtensions.extension<T>(System.Collections.Generic.IEnumerable<T>!).Majority(T defaultValue) -> T
+Viga.Collections.EnumerableExtensions.extension<T>(System.Collections.Generic.IEnumerable<T>!).Minority() -> T?
+Viga.Collections.EnumerableExtensions.extension<T>(System.Collections.Generic.IEnumerable<T>!).Minority(T defaultValue) -> T
+Viga.Collections.ListExtensions
+Viga.Collections.ListExtensions.extension<T>(System.Collections.Generic.IList<T>!)
+Viga.Collections.ListExtensions.extension<T>(System.Collections.Generic.IList<T>!).AddRange(System.Collections.Generic.IEnumerable<T>! items) -> void
+Viga.Collections.ListExtensions.extension<T>(System.Collections.Generic.IList<T>!).FindIndex(System.Func<T, bool>! predicate) -> int
+Viga.Collections.ListExtensions.extension<T>(System.Collections.Generic.IList<T>!).GetRange(int index, int count) -> System.Collections.Generic.List<T>!
+Viga.Collections.ListExtensions.extension<T>(System.Collections.Generic.IList<T>!).LoadDelimitedString(string! delimitedString, char delimiter, System.Func<string!, T>! convertFromString) -> void
+Viga.Collections.ListExtensions.extension<T>(System.Collections.Generic.IList<T>!).LoadDelimitedString(string! delimitedString, string![]! delimiters, System.Func<string!, T>! convertFromString) -> void
+Viga.Collections.ListExtensions.extension<T>(System.Collections.Generic.IList<T>!).LoadDelimitedString(string! delimitedString, System.Func<string!, T>! convertFromString) -> void
+Viga.Collections.ListExtensions.extension<T>(System.Collections.Generic.IList<T>!).Scramble(int seed) -> void
+Viga.Collections.ListExtensions.extension<T>(System.Collections.Generic.IList<T>!).Unscramble(int seed) -> void
+Viga.Collections.ListExtensions.extension<T>(System.Collections.Generic.IList<T>!).UpdateRange(int index, System.Collections.Generic.IEnumerable<T>! items) -> void
+Viga.Comparisons.ValueExtensions
+Viga.Comparisons.ValueExtensions.extension<T>(T)
+Viga.Comparisons.ValueExtensions.extension<T>(T).NotEqualTo(T unwantedValue, T alternateValue) -> T
+Viga.Comparisons.ValueExtensions.extension<T>(T).NotGreaterThan(T maximum) -> T
+Viga.Comparisons.ValueExtensions.extension<T>(T).NotGreaterThan(T maximum, T alternateValue) -> T
+Viga.Comparisons.ValueExtensions.extension<T>(T).NotGreaterThanOrEqualTo(T limit, T alternateValue) -> T
+Viga.Comparisons.ValueExtensions.extension<T>(T).NotLessThan(T minimum) -> T
+Viga.Comparisons.ValueExtensions.extension<T>(T).NotLessThan(T minimum, T alternateValue) -> T
+Viga.Comparisons.ValueExtensions.extension<T>(T).NotLessThanOrEqualTo(T limit, T alternateValue) -> T
+Viga.Comparisons.ValueExtensions.extension<T>(T).NotZero() -> T
+Viga.Comparisons.ValueExtensions.extension<T>(T).NotZero(T replacement) -> T
+Viga.Diagnostics.ExceptionExtensions
+Viga.Diagnostics.ExceptionExtensions.extension(System.Exception!)
+Viga.Diagnostics.ExceptionExtensions.extension(System.Exception!).ContainsException<TException>() -> bool
+Viga.Diagnostics.ExceptionExtensions.extension(System.Exception!).GetDetailedMessage() -> string!
+Viga.Diagnostics.ExceptionExtensions.extension(System.Exception!).GetExceptionChain() -> System.Collections.Generic.IEnumerable<System.Exception!>!
+Viga.Diagnostics.ExceptionExtensions.extension(System.Exception!).GetExceptionData() -> System.Collections.Generic.IReadOnlyDictionary<object!, object?>!
+Viga.Diagnostics.ExceptionExtensions.extension(System.Exception!).GetFullMessage(string! separator = " --> ") -> string!
+Viga.Diagnostics.ExceptionExtensions.extension(System.Exception!).GetInnermostException() -> System.Exception!
+Viga.Diagnostics.ExceptionExtensions.extension(System.Exception!).IsFatal() -> bool
+Viga.Diagnostics.ExceptionExtensions.extension(System.Exception!).Rethrow() -> void
+Viga.Diagnostics.ExceptionExtensions.extension(System.Exception!).TryFindException<TException>(out TException? foundException) -> bool
+Viga.Diagnostics.ProcessExtensions
+Viga.Diagnostics.ProcessExtensions.extension(System.Diagnostics.Process!)
+Viga.Diagnostics.ProcessRunResult
+Viga.Diagnostics.ProcessRunResult.<Clone>$() -> Viga.Diagnostics.ProcessRunResult!
+Viga.Diagnostics.ProcessRunResult.Deconstruct(out int ExitCode, out string! StandardOutput, out string! StandardError) -> void
+Viga.Diagnostics.ProcessRunResult.Equals(Viga.Diagnostics.ProcessRunResult? other) -> bool
+Viga.Diagnostics.ProcessRunResult.ExitCode.get -> int
+Viga.Diagnostics.ProcessRunResult.ExitCode.init -> void
+Viga.Diagnostics.ProcessRunResult.ProcessRunResult(int ExitCode, string! StandardOutput, string! StandardError) -> void
+Viga.Diagnostics.ProcessRunResult.StandardError.get -> string!
+Viga.Diagnostics.ProcessRunResult.StandardError.init -> void
+Viga.Diagnostics.ProcessRunResult.StandardOutput.get -> string!
+Viga.Diagnostics.ProcessRunResult.StandardOutput.init -> void
+Viga.Diagnostics.ProcessRunResult.Succeeded.get -> bool
+Viga.Interop.BinaryReaderExtensions
+Viga.Interop.BinaryReaderExtensions.extension(System.IO.BinaryReader!)
+Viga.Interop.BinaryReaderExtensions.extension(System.IO.BinaryReader!).ReadStructure<T>() -> T
+Viga.OperationError
+Viga.OperationError.<Clone>$() -> Viga.OperationError!
+Viga.OperationError.Code.get -> string!
+Viga.OperationError.Deconstruct(out string! Code, out string! Message) -> void
+Viga.OperationError.Equals(Viga.OperationError? other) -> bool
+Viga.OperationError.Message.get -> string!
+Viga.OperationError.OperationError(string! Code, string! Message) -> void
+Viga.OperationResult
+Viga.OperationResult.Errors.get -> System.Collections.Generic.IReadOnlyList<Viga.OperationError!>!
+Viga.OperationResult.IsFailure.get -> bool
+Viga.OperationResult.IsSuccess.get -> bool
+Viga.OperationResult<T>
+Viga.OperationResult<T>.Match<TOut>(System.Func<T, TOut>! onSuccess, System.Func<System.Collections.Generic.IReadOnlyList<Viga.OperationError!>!, TOut>! onFailure) -> TOut
+Viga.OperationResult<T>.Value.get -> T
+Viga.Reflection.AssemblyExtensions
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!)
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).ClsCompliant.get -> bool
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).Company.get -> string!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).ComVisible.get -> bool
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).Configuration.get -> string!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).Copyright.get -> string!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).Description.get -> string!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).FileLastWriteTimeUtc.get -> System.DateTime?
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).FileVersion.get -> string!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).GetAttributes() -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).GetEmbeddedResource(string! resourceName) -> System.IO.Stream?
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).GetEmbeddedXml(string! resourceName) -> System.Xml.XmlDocument?
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).InformationalVersion.get -> string!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).NeutralResourcesLanguage.get -> string!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).Product.get -> string!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).SemanticVersion.get -> string!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).Title.get -> string!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).Trademark.get -> string!
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).TryLoadAllReferences() -> bool
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).TryLoadAllReferences(out System.Exception? error) -> bool
+Viga.Reflection.AssemblyExtensions.extension(System.Reflection.Assembly!).TypeLibraryId.get -> string!
+Viga.Reflection.EnumExtensions
+Viga.Reflection.EnumExtensions.extension(string!)
+Viga.Reflection.EnumExtensions.extension(string!).ParseEnumFromDescription<T>(bool ignoreCase = false) -> T?
+Viga.Reflection.EnumExtensions.extension(string!).ParseEnumFromName<T>(bool ignoreCase = false) -> T?
+Viga.Reflection.EnumExtensions.extension(System.Enum!)
+Viga.Reflection.EnumExtensions.extension(System.Enum!).DescriptionEquals(string! description) -> bool
+Viga.Reflection.EnumExtensions.extension(System.Enum!).GetAttribute<TAttribute>() -> TAttribute?
+Viga.Reflection.EnumExtensions.extension(System.Enum!).GetDescription() -> string!
+Viga.Reflection.EnumExtensions.extension(System.Enum!).GetFormattedName() -> string!
+Viga.Reflection.EnumExtensions.extension(System.Enum!).ToByte() -> byte
+Viga.Reflection.EnumExtensions.extension(System.Enum!).ToInt() -> int
+Viga.Reflection.EnumExtensions.extension(System.Enum!).ToLong() -> long
+Viga.Reflection.EnumExtensions.extension(System.Enum!).ToShort() -> short
+Viga.Reflection.MemberInfoExtensions
+Viga.Reflection.MemberInfoExtensions.extension(System.Reflection.MemberInfo!)
+Viga.Reflection.MemberInfoExtensions.extension(System.Reflection.MemberInfo!).TryGetAttribute(System.Type! attributeType, out System.Attribute? attribute) -> bool
+Viga.Reflection.MemberInfoExtensions.extension(System.Reflection.MemberInfo!).TryGetAttribute<TAttribute>(out TAttribute? attribute) -> bool
+Viga.Reflection.MemberInfoExtensions.extension(System.Reflection.MemberInfo!).TryGetAttributes(System.Type! attributeType, out System.Attribute![]? attributes) -> bool
+Viga.Reflection.MemberInfoExtensions.extension(System.Reflection.MemberInfo!).TryGetAttributes<TAttribute>(out TAttribute![]? attributes) -> bool
+Viga.Reflection.Objects.ObjectExtensions
+Viga.Reflection.Objects.ObjectExtensions.extension(object!)
+Viga.Reflection.Objects.ObjectExtensions.extension(object!).GetEnumValueOrDefault(System.Type! enumType) -> object?
+Viga.Reflection.Objects.ObjectExtensions.extension(object!).GetEnumValueOrDefault(System.Type! enumType, object? defaultValue) -> object?
+Viga.Reflection.Objects.ObjectExtensions.extension(object!).GetEnumValueOrDefault<T>() -> T
+Viga.Reflection.Objects.ObjectExtensions.extension(object!).GetEnumValueOrDefault<T>(T defaultValue) -> T
+Viga.Reflection.Objects.ObjectExtensions.extension(object!).IsPropertyEqualTo(string! propertyName, object! propertyValue) -> bool
+Viga.Reflection.TypeExtensions
+Viga.Reflection.TypeExtensions.extension(System.Type!)
+Viga.Reflection.TypeExtensions.extension(System.Type!).ExtendsInterface<TInterface>() -> bool
+Viga.Reflection.TypeExtensions.extension(System.Type!).ImplementsInterface<TInterface>() -> bool
+Viga.Reflection.TypeExtensions.extension(System.Type!).IsConcreteSubclassOf<TAbstractType>() -> bool
+Viga.Reflection.TypeExtensions.extension(System.Type!).IsOpenGenericInterface() -> bool
+Viga.Security.RandomGenerator
+Viga.Text.BooleanExtensions
+Viga.Text.BooleanExtensions.extension(bool)
+Viga.Text.BooleanExtensions.extension(bool).ToYesNo() -> string!
+Viga.Text.BooleanExtensions.extension(bool).ToYesNo(string! yesText, string! noText) -> string!
+Viga.Text.CharExtensions
+Viga.Text.CharExtensions.extension(char)
+Viga.Text.CharExtensions.extension(char).IsAnyOf(params System.ReadOnlySpan<char> candidates) -> bool
+Viga.Text.CharExtensions.extension(char).IsAnyOf(System.Collections.Generic.IEnumerable<char>! candidates) -> bool
+Viga.Text.CharExtensions.extension(char).IsNumeric() -> bool
+Viga.Text.CharExtensions.extension(char).IsWordTerminator() -> bool
+Viga.Text.CharExtensions.extension(char).ToHyphenatedHex(System.Text.Encoding! encoding) -> string!
+Viga.Text.CharExtensions.extension(char).ToUnicodeEscape() -> string!
+Viga.Text.CharExtensions.extension(char[]!)
+Viga.Text.CharExtensions.extension(char[]!).ToHyphenatedHex(System.Text.Encoding! encoding) -> string!
+Viga.Text.EncodingNames
+Viga.Text.StringExtensions
+Viga.Text.StringExtensions.extension(string!)
+Viga.Text.StringExtensions.extension(string!).Base64Decode(System.Text.Encoding! encoding) -> string!
+Viga.Text.StringExtensions.extension(string!).Base64Encode(System.Text.Encoding! encoding) -> string!
+Viga.Text.StringExtensions.extension(string!).ParseUnicodeEscape() -> char
+Viga.Text.StringExtensions.extension(string!).ToHexString(System.Text.Encoding! encoding) -> string!
+Viga.Text.StringExtensions.extension(string?)
+Viga.Text.StringExtensions.extension(string?).AddRandomHexText(int length) -> string!
+Viga.Text.StringExtensions.extension(string?).AddRandomHexText(int length, bool atStart) -> string!
+Viga.Text.StringExtensions.extension(string?).AddRandomHexText(int length, bool atStart, bool lowerCase) -> string!
+Viga.Text.StringExtensions.extension(string?).AppendColon() -> string!
+Viga.Text.StringExtensions.extension(string?).AreAllCharactersLetters() -> bool
+Viga.Text.StringExtensions.extension(string?).AreAllCharactersLetters(bool ignorePunctuation) -> bool
+Viga.Text.StringExtensions.extension(string?).AreAllCharactersLower() -> bool
+Viga.Text.StringExtensions.extension(string?).AreAllCharactersUpper() -> bool
+Viga.Text.StringExtensions.extension(string?).CapitalizeFirstChar() -> string!
+Viga.Text.StringExtensions.extension(string?).CenterText(int maxLength) -> string!
+Viga.Text.StringExtensions.extension(string?).CenterText(int maxLength, char paddingCharacter) -> string!
+Viga.Text.StringExtensions.extension(string?).CollapseRepeats(string? duplicatedValue) -> string!
+Viga.Text.StringExtensions.extension(string?).ContainsAnyOf(System.Collections.Generic.IEnumerable<string!>! preferredWords) -> bool
+Viga.Text.StringExtensions.extension(string?).EnsureEnd(char endChar) -> string!
+Viga.Text.StringExtensions.extension(string?).EnsureEnd(char endChar, bool removeRepeatingChar) -> string!
+Viga.Text.StringExtensions.extension(string?).EnsureEnd(string? endString) -> string!
+Viga.Text.StringExtensions.extension(string?).EnsureStart(char startChar) -> string!
+Viga.Text.StringExtensions.extension(string?).EnsureStart(char startChar, bool removeRepeatingChar) -> string!
+Viga.Text.StringExtensions.extension(string?).EnsureStart(string? startString) -> string!
+Viga.Text.StringExtensions.extension(string?).ExtractDigits() -> string!
+Viga.Text.StringExtensions.extension(string?).ExtractDigits(System.ReadOnlySpan<char> alsoKeep) -> string!
+Viga.Text.StringExtensions.extension(string?).IndexOfRepeatedChar() -> int
+Viga.Text.StringExtensions.extension(string?).IndexOfRepeatedChar(char characterToFind) -> int
+Viga.Text.StringExtensions.extension(string?).IndexOfRepeatedChar(char characterToFind, int startIndex) -> int
+Viga.Text.StringExtensions.extension(string?).IndexOfRepeatedChar(int startIndex) -> int
+Viga.Text.StringExtensions.extension(string?).IsIntegerNumber() -> bool
+Viga.Text.StringExtensions.extension(string?).IsMailAddressValid() -> bool
+Viga.Text.StringExtensions.extension(string?).IsNaturalNumber() -> bool
+Viga.Text.StringExtensions.extension(string?).IsNotNullOrEmpty() -> bool
+Viga.Text.StringExtensions.extension(string?).IsNotNullOrWhiteSpace() -> bool
+Viga.Text.StringExtensions.extension(string?).IsUrlValid() -> bool
+Viga.Text.StringExtensions.extension(string?).NormalizeUncPath() -> string!
+Viga.Text.StringExtensions.extension(string?).NormalizeUri() -> string!
+Viga.Text.StringExtensions.extension(string?).ParseAsBoolean() -> bool
+Viga.Text.StringExtensions.extension(string?).ParseAsBoolean(System.Collections.Generic.IEnumerable<string!>! valuesInterpretedAsTrue) -> bool
+Viga.Text.StringExtensions.extension(string?).Quote() -> string!
+Viga.Text.StringExtensions.extension(string?).Quote(char quoteChar) -> string!
+Viga.Text.StringExtensions.extension(string?).RankByPreferredWords(System.Collections.Generic.IReadOnlyList<string!>! preferredWords) -> int
+Viga.Text.StringExtensions.extension(string?).RemoveCharacters(System.Func<char, bool>! characterTest) -> string!
+Viga.Text.StringExtensions.extension(string?).RemoveControlCharacters() -> string!
+Viga.Text.StringExtensions.extension(string?).RemoveLineBreaks() -> string!
+Viga.Text.StringExtensions.extension(string?).RemoveNullTerminator() -> string!
+Viga.Text.StringExtensions.extension(string?).RemoveSpecialCharacters() -> string!
+Viga.Text.StringExtensions.extension(string?).RemoveWhiteSpace() -> string!
+Viga.Text.StringExtensions.extension(string?).ReplaceCharacters(char replacementCharacter, System.Func<char, bool>! characterTest) -> string!
+Viga.Text.StringExtensions.extension(string?).ReplaceControlCharacters() -> string!
+Viga.Text.StringExtensions.extension(string?).ReplaceControlCharacters(char replacementCharacter) -> string!
+Viga.Text.StringExtensions.extension(string?).ReplaceLineBreaks(char replacementCharacter) -> string!
+Viga.Text.StringExtensions.extension(string?).ReplaceWhiteSpace(char replacementCharacter) -> string!
+Viga.Text.StringExtensions.extension(string?).ReverseText() -> string!
+Viga.Text.StringExtensions.extension(string?).SplitCamelCaseIntoWords() -> string!
+Viga.Text.StringExtensions.extension(string?).SplitIntoSegments(int segmentSize) -> string![]!
+Viga.Text.StringExtensions.extension(string?).ToCamelCase() -> string!
+Viga.Text.StringExtensions.extension(string?).ToCamelCase(bool removeWordSeparators) -> string!
+Viga.Text.StringExtensions.extension(string?).ToKebabCase() -> string!
+Viga.Text.StringExtensions.extension(string?).ToPascalCase() -> string!
+Viga.Text.StringExtensions.extension(string?).ToPascalCase(bool removeWordSeparators) -> string!
+Viga.Text.StringExtensions.extension(string?).ToSnakeCase() -> string!
+Viga.Text.StringExtensions.extension(string?).TruncateLeft(int maxLength) -> string!
+Viga.Text.StringExtensions.extension(string?).TruncateRight(int maxLength) -> string!
+Viga.Text.StringExtensions.extension(string?).TruncateWithEllipsis(int length) -> string!
+Viga.Text.StringExtensions.extension(string?).TruncateWithEllipsisInMiddle(int length) -> string!
+Viga.Text.StringExtensions.extension(string?).TryExtractDecimal(System.ReadOnlySpan<char> alsoKeep, out decimal number) -> bool
+Viga.Text.StringExtensions.extension(string?).TryExtractInteger(out int number) -> bool
+Viga.Text.StringExtensions.extension(string?).TryParseUnicodeEscape(out char character) -> bool
+Viga.Text.StringExtensions.extension(string?).UnescapeControlCharacters() -> string!
+Viga.Text.StringExtensions.extension(System.Collections.Generic.IEnumerable<string?>!)
+Viga.Text.StringExtensions.extension(System.Collections.Generic.IEnumerable<string?>!).ToLowerAll(System.Globalization.CultureInfo! culture) -> System.Collections.Generic.IEnumerable<string!>!
+Viga.Text.StringExtensions.extension(System.Collections.Generic.IEnumerable<string?>!).ToLowerInvariantAll() -> System.Collections.Generic.IEnumerable<string!>!
+Viga.Text.StringExtensions.extension(System.Collections.Generic.IEnumerable<string?>!).ToUpperAll(System.Globalization.CultureInfo! culture) -> System.Collections.Generic.IEnumerable<string!>!
+Viga.Text.StringExtensions.extension(System.Collections.Generic.IEnumerable<string?>!).ToUpperInvariantAll() -> System.Collections.Generic.IEnumerable<string!>!
+Viga.Text.TextEncodings
+Viga.Time.DateRange
+Viga.Time.DateRange.Contains(System.DateTime value) -> bool
+Viga.Time.DateRange.DateRange() -> void
+Viga.Time.DateRange.DateRange(System.DateTime start, System.DateTime end, Viga.Time.DateRangeEnd endKind) -> void
+Viga.Time.DateRange.Deconstruct(out System.DateTime start, out System.DateTime end) -> void
+Viga.Time.DateRange.End.get -> System.DateTime
+Viga.Time.DateRange.EndKind.get -> Viga.Time.DateRangeEnd
+Viga.Time.DateRange.Equals(Viga.Time.DateRange other) -> bool
+Viga.Time.DateRange.IsEmpty.get -> bool
+Viga.Time.DateRange.Start.get -> System.DateTime
+Viga.Time.DateRangeEnd
+Viga.Time.DateRangeEnd.Exclusive = 0 -> Viga.Time.DateRangeEnd
+Viga.Time.DateRangeEnd.Inclusive = 1 -> Viga.Time.DateRangeEnd
+Viga.Time.DateTimeExtensions
+Viga.Time.DateTimeExtensions.extension(System.DateTime)
+Viga.Time.DateTimeExtensions.extension(System.DateTime).DaysBetween(System.DateTime endDate) -> int
+Viga.Time.DateTimeExtensions.extension(System.DateTime).EveryDayOfWeekInRange(System.DateTime endDate, System.Collections.Generic.IEnumerable<System.DayOfWeek>! days) -> System.Collections.Generic.IReadOnlyList<System.DateTime>!
+Viga.Time.DateTimeExtensions.extension(System.DateTime).FirstDayInTheMonth() -> System.DateTime
+Viga.Time.DateTimeExtensions.extension(System.DateTime).FirstDayOfWeekInTheMonth(System.DayOfWeek dayOfWeek) -> System.DateTime
+Viga.Time.DateTimeExtensions.extension(System.DateTime).GetDateRange(uint daysBefore, uint daysAfter, Viga.Time.DateRangeEnd rangeEnd) -> Viga.Time.DateRange
+Viga.Time.DateTimeExtensions.extension(System.DateTime).GetFutureDateRange(uint daysAfter) -> Viga.Time.DateRange
+Viga.Time.DateTimeExtensions.extension(System.DateTime).GetPastDateRange(uint daysBefore) -> Viga.Time.DateRange
+Viga.Time.DateTimeExtensions.extension(System.DateTime).LastDayInTheMonth() -> System.DateTime
+Viga.Time.DateTimeExtensions.extension(System.DateTime).LastDayOfWeekInTheMonth(System.DayOfWeek dayOfWeek) -> System.DateTime
+Viga.Time.DateTimeExtensions.extension(System.DateTime).NthDayOfWeekInTheMonth(System.DayOfWeek dayOfWeek, int index) -> System.DateTime
+Viga.Time.DateTimeFormats
+Viga.Time.TimeProviderExtensions
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!)
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).DaysFrom(System.DateTime sourceDate) -> int
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).DaysInCurrentYear.get -> int
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).DaysTo(System.DateTime targetDate) -> int
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).EveryDayOfWeekInRange(int dayCount, System.Collections.Generic.IEnumerable<System.DayOfWeek>! days) -> System.Collections.Generic.IReadOnlyList<System.DateTime>!
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).EveryDayOfWeekInRange(System.DateTime endDate, System.Collections.Generic.IEnumerable<System.DayOfWeek>! days) -> System.Collections.Generic.IReadOnlyList<System.DateTime>!
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).FirstDayInTheCurrentMonth.get -> System.DateTime
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).FirstDayOfWeekInTheCurrentMonth(System.DayOfWeek dayOfWeek) -> System.DateTime
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).GetDateRange(uint daysBefore, uint daysAfter, Viga.Time.DateRangeEnd rangeEnd) -> Viga.Time.DateRange
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).GetFutureDateRange(uint daysAfter) -> Viga.Time.DateRange
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).GetPastDateRange(uint daysBefore) -> Viga.Time.DateRange
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).LastDayInTheCurrentMonth.get -> System.DateTime
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).LastDayOfWeekInTheCurrentMonth(System.DayOfWeek dayOfWeek) -> System.DateTime
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).NthDayOfWeekInTheCurrentMonth(System.DayOfWeek dayOfWeek, int index) -> System.DateTime
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).Today.get -> System.DateTime
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).Tomorrow.get -> System.DateTime
+Viga.Time.TimeProviderExtensions.extension(System.TimeProvider!).Yesterday.get -> System.DateTime
+override Viga.Diagnostics.ProcessRunResult.Equals(object? obj) -> bool
+override Viga.Diagnostics.ProcessRunResult.GetHashCode() -> int
+override Viga.Diagnostics.ProcessRunResult.ToString() -> string!
+override Viga.OperationError.Equals(object? obj) -> bool
+override Viga.OperationError.GetHashCode() -> int
+override Viga.OperationError.ToString() -> string!
+override Viga.Time.DateRange.GetHashCode() -> int
+override Viga.Time.DateRange.ToString() -> string!
+static Viga.AppInfo.FromEntryAssembly() -> Viga.AppInfo!
+static Viga.Collections.ArrayExtensions.Combine<T>(this T[]! array, int sourceOffset, int sourceCount, T[]! other, int otherOffset, int otherCount) -> T[]!
+static Viga.Collections.ArrayExtensions.Combine<T>(this T[]! array, params System.ReadOnlySpan<T[]!> others) -> T[]!
+static Viga.Collections.ArrayExtensions.CompareTo<T>(this T[]? source, int sourceOffset, T[]? other, int otherOffset, int count) -> int
+static Viga.Collections.ArrayExtensions.CompareTo<T>(this T[]? source, T[]? other) -> int
+static Viga.Collections.ArrayExtensions.CompareTo<T>(this T[]? source, T[]? other, bool orderIsImportant) -> int
+static Viga.Collections.ArrayExtensions.Copy<T>(this T[]! array, int startIndex, int length) -> T[]!
+static Viga.Collections.ArrayExtensions.IndexOfSequence<T>(this T[]! array, T[]! sequenceToFind) -> int
+static Viga.Collections.ArrayExtensions.IndexOfSequence<T>(this T[]! array, T[]! sequenceToFind, int startIndex) -> int
+static Viga.Collections.ArrayExtensions.IndexOfSequence<T>(this T[]! array, T[]! sequenceToFind, int startIndex, int length) -> int
+static Viga.Collections.ArrayExtensions.ThrowIfRangeInvalid<T>(this T[]! array, int startIndex, int length, string? startIndexName = null, string? lengthName = null) -> void
+static Viga.Collections.DictionaryExtensions.AddOrUpdate<TKey, TValue>(this System.Collections.Generic.IDictionary<TKey, TValue>! source, TKey key, System.Func<TKey, TValue>! addValueFactory, System.Func<TKey, TValue, TValue>! updateValueFactory) -> TValue
+static Viga.Collections.DictionaryExtensions.AddOrUpdate<TKey, TValue>(this System.Collections.Generic.IDictionary<TKey, TValue>! source, TKey key, TValue addValue, System.Func<TKey, TValue, TValue>! updateValueFactory) -> TValue
+static Viga.Collections.DictionaryExtensions.GetOrAdd<TKey, TValue>(this System.Collections.Generic.IDictionary<TKey, TValue>! source, TKey key, System.Func<TKey, TValue>! valueFactory) -> TValue
+static Viga.Collections.DictionaryExtensions.GetOrAdd<TKey, TValue>(this System.Collections.Generic.IDictionary<TKey, TValue>! source, TKey key, TValue value) -> TValue
+static Viga.Collections.DictionaryExtensions.GetOrDefault<TKey, TValue>(this System.Collections.Generic.IDictionary<TKey, TValue>! source, TKey key) -> TValue?
+static Viga.Collections.DictionaryExtensions.GetOrDefault<TKey, TValue>(this System.Collections.Generic.IDictionary<TKey, TValue>! source, TKey key, System.Func<TKey, TValue>! defaultValueFactory) -> TValue
+static Viga.Collections.DictionaryExtensions.Merge<TKey, TValue>(this System.Collections.Generic.IDictionary<TKey, TValue>! source, bool overwriteExisting, params System.ReadOnlySpan<System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>!> others) -> System.Collections.Generic.Dictionary<TKey, TValue>!
+static Viga.Collections.DictionaryExtensions.Merge<TKey, TValue>(this System.Collections.Generic.IDictionary<TKey, TValue>! source, params System.ReadOnlySpan<System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>!> others) -> System.Collections.Generic.Dictionary<TKey, TValue>!
+static Viga.Collections.EnumerableExtensions.Majority<T>(this System.Collections.Generic.IEnumerable<T>! source) -> T?
+static Viga.Collections.EnumerableExtensions.Majority<T>(this System.Collections.Generic.IEnumerable<T>! source, T defaultValue) -> T
+static Viga.Collections.EnumerableExtensions.Minority<T>(this System.Collections.Generic.IEnumerable<T>! source) -> T?
+static Viga.Collections.EnumerableExtensions.Minority<T>(this System.Collections.Generic.IEnumerable<T>! source, T defaultValue) -> T
+static Viga.Collections.ListExtensions.AddRange<T>(this System.Collections.Generic.IList<T>! list, System.Collections.Generic.IEnumerable<T>! items) -> void
+static Viga.Collections.ListExtensions.FindIndex<T>(this System.Collections.Generic.IList<T>! list, System.Func<T, bool>! predicate) -> int
+static Viga.Collections.ListExtensions.GetRange<T>(this System.Collections.Generic.IList<T>! list, int index, int count) -> System.Collections.Generic.List<T>!
+static Viga.Collections.ListExtensions.LoadDelimitedString<T>(this System.Collections.Generic.IList<T>! list, string! delimitedString, char delimiter, System.Func<string!, T>! convertFromString) -> void
+static Viga.Collections.ListExtensions.LoadDelimitedString<T>(this System.Collections.Generic.IList<T>! list, string! delimitedString, string![]! delimiters, System.Func<string!, T>! convertFromString) -> void
+static Viga.Collections.ListExtensions.LoadDelimitedString<T>(this System.Collections.Generic.IList<T>! list, string! delimitedString, System.Func<string!, T>! convertFromString) -> void
+static Viga.Collections.ListExtensions.Scramble<T>(this System.Collections.Generic.IList<T>! list, int seed) -> void
+static Viga.Collections.ListExtensions.Unscramble<T>(this System.Collections.Generic.IList<T>! list, int seed) -> void
+static Viga.Collections.ListExtensions.UpdateRange<T>(this System.Collections.Generic.IList<T>! list, int index, System.Collections.Generic.IEnumerable<T>! items) -> void
+static Viga.Comparisons.ValueExtensions.NotEqualTo<T>(this T value, T unwantedValue, T alternateValue) -> T
+static Viga.Comparisons.ValueExtensions.NotGreaterThan<T>(this T value, T maximum) -> T
+static Viga.Comparisons.ValueExtensions.NotGreaterThan<T>(this T value, T maximum, T alternateValue) -> T
+static Viga.Comparisons.ValueExtensions.NotGreaterThanOrEqualTo<T>(this T value, T limit, T alternateValue) -> T
+static Viga.Comparisons.ValueExtensions.NotLessThan<T>(this T value, T minimum) -> T
+static Viga.Comparisons.ValueExtensions.NotLessThan<T>(this T value, T minimum, T alternateValue) -> T
+static Viga.Comparisons.ValueExtensions.NotLessThanOrEqualTo<T>(this T value, T limit, T alternateValue) -> T
+static Viga.Comparisons.ValueExtensions.NotZero<T>(this T value) -> T
+static Viga.Comparisons.ValueExtensions.NotZero<T>(this T value, T replacement) -> T
+static Viga.Diagnostics.ExceptionExtensions.ContainsException<TException>(this System.Exception! exception) -> bool
+static Viga.Diagnostics.ExceptionExtensions.GetDetailedMessage(this System.Exception! exception) -> string!
+static Viga.Diagnostics.ExceptionExtensions.GetExceptionChain(this System.Exception! exception) -> System.Collections.Generic.IEnumerable<System.Exception!>!
+static Viga.Diagnostics.ExceptionExtensions.GetExceptionData(this System.Exception! exception) -> System.Collections.Generic.IReadOnlyDictionary<object!, object?>!
+static Viga.Diagnostics.ExceptionExtensions.GetFullMessage(this System.Exception! exception, string! separator = " --> ") -> string!
+static Viga.Diagnostics.ExceptionExtensions.GetInnermostException(this System.Exception! exception) -> System.Exception!
+static Viga.Diagnostics.ExceptionExtensions.IsFatal(this System.Exception! exception) -> bool
+static Viga.Diagnostics.ExceptionExtensions.Rethrow(this System.Exception! exception) -> void
+static Viga.Diagnostics.ExceptionExtensions.TryFindException<TException>(this System.Exception! exception, out TException? foundException) -> bool
+static Viga.Diagnostics.ProcessExtensions.CountRunning(string! processName) -> int
+static Viga.Diagnostics.ProcessExtensions.extension(System.Diagnostics.Process!).CountRunning(string! processName) -> int
+static Viga.Diagnostics.ProcessExtensions.extension(System.Diagnostics.Process!).IsAnotherInstanceRunning() -> bool
+static Viga.Diagnostics.ProcessExtensions.extension(System.Diagnostics.Process!).IsRunning(string! processName) -> bool
+static Viga.Diagnostics.ProcessExtensions.extension(System.Diagnostics.Process!).RunAsync(string! fileName, System.Collections.Generic.IEnumerable<string!>! arguments) -> System.Threading.Tasks.Task<Viga.Diagnostics.ProcessRunResult!>!
+static Viga.Diagnostics.ProcessExtensions.extension(System.Diagnostics.Process!).RunAsync(string! fileName, System.Collections.Generic.IEnumerable<string!>! arguments, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Viga.Diagnostics.ProcessRunResult!>!
+static Viga.Diagnostics.ProcessExtensions.extension(System.Diagnostics.Process!).RunAsync(System.Diagnostics.ProcessStartInfo! startInfo) -> System.Threading.Tasks.Task<Viga.Diagnostics.ProcessRunResult!>!
+static Viga.Diagnostics.ProcessExtensions.extension(System.Diagnostics.Process!).RunAsync(System.Diagnostics.ProcessStartInfo! startInfo, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Viga.Diagnostics.ProcessRunResult!>!
+static Viga.Diagnostics.ProcessExtensions.IsAnotherInstanceRunning() -> bool
+static Viga.Diagnostics.ProcessExtensions.IsRunning(string! processName) -> bool
+static Viga.Diagnostics.ProcessExtensions.RunAsync(string! fileName, System.Collections.Generic.IEnumerable<string!>! arguments) -> System.Threading.Tasks.Task<Viga.Diagnostics.ProcessRunResult!>!
+static Viga.Diagnostics.ProcessExtensions.RunAsync(string! fileName, System.Collections.Generic.IEnumerable<string!>! arguments, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Viga.Diagnostics.ProcessRunResult!>!
+static Viga.Diagnostics.ProcessExtensions.RunAsync(System.Diagnostics.ProcessStartInfo! startInfo) -> System.Threading.Tasks.Task<Viga.Diagnostics.ProcessRunResult!>!
+static Viga.Diagnostics.ProcessExtensions.RunAsync(System.Diagnostics.ProcessStartInfo! startInfo, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Viga.Diagnostics.ProcessRunResult!>!
+static Viga.Diagnostics.ProcessRunResult.operator !=(Viga.Diagnostics.ProcessRunResult? left, Viga.Diagnostics.ProcessRunResult? right) -> bool
+static Viga.Diagnostics.ProcessRunResult.operator ==(Viga.Diagnostics.ProcessRunResult? left, Viga.Diagnostics.ProcessRunResult? right) -> bool
+static Viga.Interop.BinaryReaderExtensions.ReadStructure<T>(this System.IO.BinaryReader! reader) -> T
+static Viga.OperationError.operator !=(Viga.OperationError? left, Viga.OperationError? right) -> bool
+static Viga.OperationError.operator ==(Viga.OperationError? left, Viga.OperationError? right) -> bool
+static Viga.OperationResult.Failure(params System.Collections.Generic.IEnumerable<Viga.OperationError!>! errors) -> Viga.OperationResult!
+static Viga.OperationResult.Failure<T>(params System.Collections.Generic.IEnumerable<Viga.OperationError!>! errors) -> Viga.OperationResult<T>!
+static Viga.OperationResult.Success() -> Viga.OperationResult!
+static Viga.OperationResult.Success<T>(T value) -> Viga.OperationResult<T>!
+static Viga.Reflection.AssemblyExtensions.get_ClsCompliant(System.Reflection.Assembly! assembly) -> bool
+static Viga.Reflection.AssemblyExtensions.get_Company(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.get_ComVisible(System.Reflection.Assembly! assembly) -> bool
+static Viga.Reflection.AssemblyExtensions.get_Configuration(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.get_Copyright(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.get_Description(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.get_FileLastWriteTimeUtc(System.Reflection.Assembly! assembly) -> System.DateTime?
+static Viga.Reflection.AssemblyExtensions.get_FileVersion(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.get_InformationalVersion(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.get_NeutralResourcesLanguage(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.get_Product(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.get_SemanticVersion(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.get_Title(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.get_Trademark(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.get_TypeLibraryId(System.Reflection.Assembly! assembly) -> string!
+static Viga.Reflection.AssemblyExtensions.GetAttributes(this System.Reflection.Assembly! assembly) -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+static Viga.Reflection.AssemblyExtensions.GetEmbeddedResource(this System.Reflection.Assembly! assembly, string! resourceName) -> System.IO.Stream?
+static Viga.Reflection.AssemblyExtensions.GetEmbeddedXml(this System.Reflection.Assembly! assembly, string! resourceName) -> System.Xml.XmlDocument?
+static Viga.Reflection.AssemblyExtensions.TryLoadAllReferences(this System.Reflection.Assembly! assembly) -> bool
+static Viga.Reflection.AssemblyExtensions.TryLoadAllReferences(this System.Reflection.Assembly! assembly, out System.Exception? error) -> bool
+static Viga.Reflection.EnumExtensions.DescriptionEquals(this System.Enum! value, string! description) -> bool
+static Viga.Reflection.EnumExtensions.extension(System.Enum!).GetDescriptions(System.Type! enumType) -> System.Collections.Generic.IReadOnlyList<string!>!
+static Viga.Reflection.EnumExtensions.extension(System.Enum!).GetDescriptions<T>() -> System.Collections.Generic.IReadOnlyList<string!>!
+static Viga.Reflection.EnumExtensions.GetAttribute<TAttribute>(this System.Enum! value) -> TAttribute?
+static Viga.Reflection.EnumExtensions.GetDescription(this System.Enum! value) -> string!
+static Viga.Reflection.EnumExtensions.GetDescriptions(System.Type! enumType) -> System.Collections.Generic.IReadOnlyList<string!>!
+static Viga.Reflection.EnumExtensions.GetDescriptions<T>() -> System.Collections.Generic.IReadOnlyList<string!>!
+static Viga.Reflection.EnumExtensions.GetFormattedName(this System.Enum! value) -> string!
+static Viga.Reflection.EnumExtensions.ParseEnumFromDescription<T>(this string! text, bool ignoreCase = false) -> T?
+static Viga.Reflection.EnumExtensions.ParseEnumFromName<T>(this string! text, bool ignoreCase = false) -> T?
+static Viga.Reflection.EnumExtensions.ToByte(this System.Enum! value) -> byte
+static Viga.Reflection.EnumExtensions.ToInt(this System.Enum! value) -> int
+static Viga.Reflection.EnumExtensions.ToLong(this System.Enum! value) -> long
+static Viga.Reflection.EnumExtensions.ToShort(this System.Enum! value) -> short
+static Viga.Reflection.MemberInfoExtensions.TryGetAttribute(this System.Reflection.MemberInfo! member, System.Type! attributeType, out System.Attribute? attribute) -> bool
+static Viga.Reflection.MemberInfoExtensions.TryGetAttribute<TAttribute>(this System.Reflection.MemberInfo! member, out TAttribute? attribute) -> bool
+static Viga.Reflection.MemberInfoExtensions.TryGetAttributes(this System.Reflection.MemberInfo! member, System.Type! attributeType, out System.Attribute![]? attributes) -> bool
+static Viga.Reflection.MemberInfoExtensions.TryGetAttributes<TAttribute>(this System.Reflection.MemberInfo! member, out TAttribute![]? attributes) -> bool
+static Viga.Reflection.Objects.ObjectExtensions.GetEnumValueOrDefault(this object! value, System.Type! enumType) -> object?
+static Viga.Reflection.Objects.ObjectExtensions.GetEnumValueOrDefault(this object! value, System.Type! enumType, object? defaultValue) -> object?
+static Viga.Reflection.Objects.ObjectExtensions.GetEnumValueOrDefault<T>(this object! value) -> T
+static Viga.Reflection.Objects.ObjectExtensions.GetEnumValueOrDefault<T>(this object! value, T defaultValue) -> T
+static Viga.Reflection.Objects.ObjectExtensions.IsPropertyEqualTo(this object! instance, string! propertyName, object! propertyValue) -> bool
+static Viga.Reflection.TypeExtensions.ExtendsInterface<TInterface>(this System.Type! type) -> bool
+static Viga.Reflection.TypeExtensions.ImplementsInterface<TInterface>(this System.Type! type) -> bool
+static Viga.Reflection.TypeExtensions.IsConcreteSubclassOf<TAbstractType>(this System.Type! type) -> bool
+static Viga.Reflection.TypeExtensions.IsOpenGenericInterface(this System.Type! type) -> bool
+static Viga.Security.RandomGenerator.GetAlphabeticString(int length) -> string!
+static Viga.Security.RandomGenerator.GetAlphanumericString(int length) -> string!
+static Viga.Security.RandomGenerator.GetBoolean() -> bool
+static Viga.Security.RandomGenerator.GetDouble() -> double
+static Viga.Security.RandomGenerator.GetDouble(double minValue, double maxValue) -> double
+static Viga.Security.RandomGenerator.GetInt32Inclusive(int minValue, int maxValue) -> int
+static Viga.Security.RandomGenerator.GetNumericCode(int fromNumber, int toNumber) -> string!
+static Viga.Security.RandomGenerator.GetNumericCode(int fromNumber, int toNumber, string! format) -> string!
+static Viga.Security.RandomGenerator.GetNumericString(int length) -> string!
+static Viga.Security.RandomGenerator.Shuffle<T>(System.Collections.Generic.IList<T>! list) -> void
+static Viga.Text.BooleanExtensions.ToYesNo(this bool value) -> string!
+static Viga.Text.BooleanExtensions.ToYesNo(this bool value, string! yesText, string! noText) -> string!
+static Viga.Text.CharExtensions.IsAnyOf(this char value, params System.ReadOnlySpan<char> candidates) -> bool
+static Viga.Text.CharExtensions.IsAnyOf(this char value, System.Collections.Generic.IEnumerable<char>! candidates) -> bool
+static Viga.Text.CharExtensions.IsNumeric(this char value) -> bool
+static Viga.Text.CharExtensions.IsWordTerminator(this char value) -> bool
+static Viga.Text.CharExtensions.ToHyphenatedHex(this char value, System.Text.Encoding! encoding) -> string!
+static Viga.Text.CharExtensions.ToHyphenatedHex(this char[]! values, System.Text.Encoding! encoding) -> string!
+static Viga.Text.CharExtensions.ToUnicodeEscape(this char value) -> string!
+static Viga.Text.StringExtensions.AddRandomHexText(this string? value, int length) -> string!
+static Viga.Text.StringExtensions.AddRandomHexText(this string? value, int length, bool atStart) -> string!
+static Viga.Text.StringExtensions.AddRandomHexText(this string? value, int length, bool atStart, bool lowerCase) -> string!
+static Viga.Text.StringExtensions.AppendColon(this string? value) -> string!
+static Viga.Text.StringExtensions.AreAllCharactersLetters(this string? value) -> bool
+static Viga.Text.StringExtensions.AreAllCharactersLetters(this string? value, bool ignorePunctuation) -> bool
+static Viga.Text.StringExtensions.AreAllCharactersLower(this string? value) -> bool
+static Viga.Text.StringExtensions.AreAllCharactersUpper(this string? value) -> bool
+static Viga.Text.StringExtensions.Base64Decode(this string! value, System.Text.Encoding! encoding) -> string!
+static Viga.Text.StringExtensions.Base64Encode(this string! value, System.Text.Encoding! encoding) -> string!
+static Viga.Text.StringExtensions.CapitalizeFirstChar(this string? value) -> string!
+static Viga.Text.StringExtensions.CenterText(this string? value, int maxLength) -> string!
+static Viga.Text.StringExtensions.CenterText(this string? value, int maxLength, char paddingCharacter) -> string!
+static Viga.Text.StringExtensions.CollapseRepeats(this string? value, string? duplicatedValue) -> string!
+static Viga.Text.StringExtensions.ContainsAnyOf(this string? value, System.Collections.Generic.IEnumerable<string!>! preferredWords) -> bool
+static Viga.Text.StringExtensions.DefaultValuesInterpretedAsBooleanTrue.get -> System.Collections.Generic.IReadOnlyList<string!>!
+static Viga.Text.StringExtensions.EnsureEnd(this string? value, char endChar) -> string!
+static Viga.Text.StringExtensions.EnsureEnd(this string? value, char endChar, bool removeRepeatingChar) -> string!
+static Viga.Text.StringExtensions.EnsureEnd(this string? value, string? endString) -> string!
+static Viga.Text.StringExtensions.EnsureStart(this string? value, char startChar) -> string!
+static Viga.Text.StringExtensions.EnsureStart(this string? value, char startChar, bool removeRepeatingChar) -> string!
+static Viga.Text.StringExtensions.EnsureStart(this string? value, string? startString) -> string!
+static Viga.Text.StringExtensions.ExtractDigits(this string? value) -> string!
+static Viga.Text.StringExtensions.ExtractDigits(this string? value, System.ReadOnlySpan<char> alsoKeep) -> string!
+static Viga.Text.StringExtensions.IndexOfRepeatedChar(this string? value) -> int
+static Viga.Text.StringExtensions.IndexOfRepeatedChar(this string? value, char characterToFind) -> int
+static Viga.Text.StringExtensions.IndexOfRepeatedChar(this string? value, char characterToFind, int startIndex) -> int
+static Viga.Text.StringExtensions.IndexOfRepeatedChar(this string? value, int startIndex) -> int
+static Viga.Text.StringExtensions.IsIntegerNumber(this string? value) -> bool
+static Viga.Text.StringExtensions.IsMailAddressValid(this string? value) -> bool
+static Viga.Text.StringExtensions.IsNaturalNumber(this string? value) -> bool
+static Viga.Text.StringExtensions.IsNotNullOrEmpty(this string? value) -> bool
+static Viga.Text.StringExtensions.IsNotNullOrWhiteSpace(this string? value) -> bool
+static Viga.Text.StringExtensions.IsUrlValid(this string? value) -> bool
+static Viga.Text.StringExtensions.NormalizeUncPath(this string? value) -> string!
+static Viga.Text.StringExtensions.NormalizeUri(this string? value) -> string!
+static Viga.Text.StringExtensions.ParseAsBoolean(this string? value) -> bool
+static Viga.Text.StringExtensions.ParseAsBoolean(this string? value, System.Collections.Generic.IEnumerable<string!>! valuesInterpretedAsTrue) -> bool
+static Viga.Text.StringExtensions.ParseUnicodeEscape(this string! value) -> char
+static Viga.Text.StringExtensions.Quote(this string? value) -> string!
+static Viga.Text.StringExtensions.Quote(this string? value, char quoteChar) -> string!
+static Viga.Text.StringExtensions.RankByPreferredWords(this string? value, System.Collections.Generic.IReadOnlyList<string!>! preferredWords) -> int
+static Viga.Text.StringExtensions.RemoveCharacters(this string? value, System.Func<char, bool>! characterTest) -> string!
+static Viga.Text.StringExtensions.RemoveControlCharacters(this string? value) -> string!
+static Viga.Text.StringExtensions.RemoveLineBreaks(this string? value) -> string!
+static Viga.Text.StringExtensions.RemoveNullTerminator(this string? value) -> string!
+static Viga.Text.StringExtensions.RemoveSpecialCharacters(this string? value) -> string!
+static Viga.Text.StringExtensions.RemoveWhiteSpace(this string? value) -> string!
+static Viga.Text.StringExtensions.ReplaceCharacters(this string? value, char replacementCharacter, System.Func<char, bool>! characterTest) -> string!
+static Viga.Text.StringExtensions.ReplaceControlCharacters(this string? value) -> string!
+static Viga.Text.StringExtensions.ReplaceControlCharacters(this string? value, char replacementCharacter) -> string!
+static Viga.Text.StringExtensions.ReplaceLineBreaks(this string? value, char replacementCharacter) -> string!
+static Viga.Text.StringExtensions.ReplaceWhiteSpace(this string? value, char replacementCharacter) -> string!
+static Viga.Text.StringExtensions.ReverseText(this string? value) -> string!
+static Viga.Text.StringExtensions.SplitCamelCaseIntoWords(this string? value) -> string!
+static Viga.Text.StringExtensions.SplitIntoSegments(this string? value, int segmentSize) -> string![]!
+static Viga.Text.StringExtensions.ToCamelCase(this string? value) -> string!
+static Viga.Text.StringExtensions.ToCamelCase(this string? value, bool removeWordSeparators) -> string!
+static Viga.Text.StringExtensions.ToHexString(this string! value, System.Text.Encoding! encoding) -> string!
+static Viga.Text.StringExtensions.ToKebabCase(this string? value) -> string!
+static Viga.Text.StringExtensions.ToLowerAll(this System.Collections.Generic.IEnumerable<string?>! values, System.Globalization.CultureInfo! culture) -> System.Collections.Generic.IEnumerable<string!>!
+static Viga.Text.StringExtensions.ToLowerInvariantAll(this System.Collections.Generic.IEnumerable<string?>! values) -> System.Collections.Generic.IEnumerable<string!>!
+static Viga.Text.StringExtensions.ToPascalCase(this string? value) -> string!
+static Viga.Text.StringExtensions.ToPascalCase(this string? value, bool removeWordSeparators) -> string!
+static Viga.Text.StringExtensions.ToSnakeCase(this string? value) -> string!
+static Viga.Text.StringExtensions.ToUpperAll(this System.Collections.Generic.IEnumerable<string?>! values, System.Globalization.CultureInfo! culture) -> System.Collections.Generic.IEnumerable<string!>!
+static Viga.Text.StringExtensions.ToUpperInvariantAll(this System.Collections.Generic.IEnumerable<string?>! values) -> System.Collections.Generic.IEnumerable<string!>!
+static Viga.Text.StringExtensions.TruncateLeft(this string? value, int maxLength) -> string!
+static Viga.Text.StringExtensions.TruncateRight(this string? value, int maxLength) -> string!
+static Viga.Text.StringExtensions.TruncateWithEllipsis(this string? value, int length) -> string!
+static Viga.Text.StringExtensions.TruncateWithEllipsisInMiddle(this string? value, int length) -> string!
+static Viga.Text.StringExtensions.TryExtractDecimal(this string? value, System.ReadOnlySpan<char> alsoKeep, out decimal number) -> bool
+static Viga.Text.StringExtensions.TryExtractInteger(this string? value, out int number) -> bool
+static Viga.Text.StringExtensions.TryParseUnicodeEscape(this string? value, out char character) -> bool
+static Viga.Text.StringExtensions.UnescapeControlCharacters(this string? value) -> string!
+static Viga.Text.TextEncodings.DetectFileEncoding(string! filePath) -> System.Text.Encoding!
+static Viga.Time.DateRange.operator !=(Viga.Time.DateRange left, Viga.Time.DateRange right) -> bool
+static Viga.Time.DateRange.operator ==(Viga.Time.DateRange left, Viga.Time.DateRange right) -> bool
+static Viga.Time.DateTimeExtensions.DaysBetween(this System.DateTime date, System.DateTime endDate) -> int
+static Viga.Time.DateTimeExtensions.DaysInYear(int year) -> int
+static Viga.Time.DateTimeExtensions.EveryDayOfWeekInRange(this System.DateTime date, System.DateTime endDate, System.Collections.Generic.IEnumerable<System.DayOfWeek>! days) -> System.Collections.Generic.IReadOnlyList<System.DateTime>!
+static Viga.Time.DateTimeExtensions.extension(System.DateTime).DaysInYear(int year) -> int
+static Viga.Time.DateTimeExtensions.FirstDayInTheMonth(this System.DateTime date) -> System.DateTime
+static Viga.Time.DateTimeExtensions.FirstDayOfWeekInTheMonth(this System.DateTime date, System.DayOfWeek dayOfWeek) -> System.DateTime
+static Viga.Time.DateTimeExtensions.GetDateRange(this System.DateTime date, uint daysBefore, uint daysAfter, Viga.Time.DateRangeEnd rangeEnd) -> Viga.Time.DateRange
+static Viga.Time.DateTimeExtensions.GetFutureDateRange(this System.DateTime date, uint daysAfter) -> Viga.Time.DateRange
+static Viga.Time.DateTimeExtensions.GetPastDateRange(this System.DateTime date, uint daysBefore) -> Viga.Time.DateRange
+static Viga.Time.DateTimeExtensions.LastDayInTheMonth(this System.DateTime date) -> System.DateTime
+static Viga.Time.DateTimeExtensions.LastDayOfWeekInTheMonth(this System.DateTime date, System.DayOfWeek dayOfWeek) -> System.DateTime
+static Viga.Time.DateTimeExtensions.NthDayOfWeekInTheMonth(this System.DateTime date, System.DayOfWeek dayOfWeek, int index) -> System.DateTime
+static Viga.Time.TimeProviderExtensions.DaysFrom(this System.TimeProvider! timeProvider, System.DateTime sourceDate) -> int
+static Viga.Time.TimeProviderExtensions.DaysTo(this System.TimeProvider! timeProvider, System.DateTime targetDate) -> int
+static Viga.Time.TimeProviderExtensions.EveryDayOfWeekInRange(this System.TimeProvider! timeProvider, int dayCount, System.Collections.Generic.IEnumerable<System.DayOfWeek>! days) -> System.Collections.Generic.IReadOnlyList<System.DateTime>!
+static Viga.Time.TimeProviderExtensions.EveryDayOfWeekInRange(this System.TimeProvider! timeProvider, System.DateTime endDate, System.Collections.Generic.IEnumerable<System.DayOfWeek>! days) -> System.Collections.Generic.IReadOnlyList<System.DateTime>!
+static Viga.Time.TimeProviderExtensions.FirstDayOfWeekInTheCurrentMonth(this System.TimeProvider! timeProvider, System.DayOfWeek dayOfWeek) -> System.DateTime
+static Viga.Time.TimeProviderExtensions.get_DaysInCurrentYear(System.TimeProvider! timeProvider) -> int
+static Viga.Time.TimeProviderExtensions.get_FirstDayInTheCurrentMonth(System.TimeProvider! timeProvider) -> System.DateTime
+static Viga.Time.TimeProviderExtensions.get_LastDayInTheCurrentMonth(System.TimeProvider! timeProvider) -> System.DateTime
+static Viga.Time.TimeProviderExtensions.get_Today(System.TimeProvider! timeProvider) -> System.DateTime
+static Viga.Time.TimeProviderExtensions.get_Tomorrow(System.TimeProvider! timeProvider) -> System.DateTime
+static Viga.Time.TimeProviderExtensions.get_Yesterday(System.TimeProvider! timeProvider) -> System.DateTime
+static Viga.Time.TimeProviderExtensions.GetDateRange(this System.TimeProvider! timeProvider, uint daysBefore, uint daysAfter, Viga.Time.DateRangeEnd rangeEnd) -> Viga.Time.DateRange
+static Viga.Time.TimeProviderExtensions.GetFutureDateRange(this System.TimeProvider! timeProvider, uint daysAfter) -> Viga.Time.DateRange
+static Viga.Time.TimeProviderExtensions.GetPastDateRange(this System.TimeProvider! timeProvider, uint daysBefore) -> Viga.Time.DateRange
+static Viga.Time.TimeProviderExtensions.LastDayOfWeekInTheCurrentMonth(this System.TimeProvider! timeProvider, System.DayOfWeek dayOfWeek) -> System.DateTime
+static Viga.Time.TimeProviderExtensions.NthDayOfWeekInTheCurrentMonth(this System.TimeProvider! timeProvider, System.DayOfWeek dayOfWeek, int index) -> System.DateTime

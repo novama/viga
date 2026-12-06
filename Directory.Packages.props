@@ -1,0 +1,71 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Tests pin transitive packages to the versions above. Packages do not: pinning would turn every pinned
+         transitive package into a direct dependency in the .nuspec, and consumers would get those versions forced. -->
+    <CentralPackageTransitivePinningEnabled Condition="'$(IsPackable)' != 'true'">true</CentralPackageTransitivePinningEnabled>
+    <!-- Stay on the major that matches the target framework (net10.0 -> 10.x). -->
+    <MicrosoftExtensionsVersion>10.0.15</MicrosoftExtensionsVersion>
+    <MicrosoftExtensionsTestingVersion>10.11.1</MicrosoftExtensionsTestingVersion>
+  </PropertyGroup>
+
+  <ItemGroup Label="Build tooling (referenced from src/Directory.Build.props)">
+    <PackageVersion Include="MinVer" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Microsoft.Extensions">
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Options.DataAnnotations" Version="$(MicrosoftExtensionsVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Windows (Viga.Windows); serviced with the runtime, like Microsoft.Extensions">
+    <PackageVersion Include="System.DirectoryServices.AccountManagement" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="System.Management" Version="$(MicrosoftExtensionsVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Testing (referenced from tests/Directory.Build.props)">
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.Testing" Version="$(MicrosoftExtensionsTestingVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="$(MicrosoftExtensionsTestingVersion)" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
+    <PackageVersion Include="Shouldly" Version="4.3.0" />
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+  </ItemGroup>
+
+  <ItemGroup Label="Serilog (Viga.Logging.Serilog)">
+    <PackageVersion Include="Serilog" Version="4.4.2" />
+    <PackageVersion Include="Serilog.Expressions" Version="5.1.1" />
+    <!-- 10.x matches Microsoft.Extensions 10.x; 11.x requires Microsoft.Extensions 11. -->
+    <PackageVersion Include="Serilog.Extensions.Logging" Version="10.0.0" />
+    <PackageVersion Include="Serilog.Sinks.Console" Version="6.1.2" />
+    <PackageVersion Include="Serilog.Sinks.File" Version="8.0.0" />
+    <PackageVersion Include="Serilog.Sinks.Grafana.Loki" Version="9.0.2" />
+  </ItemGroup>
+
+  <!-- Viga.Camera references only the managed wrapper; applications and the tests add the runtime for their OS.
+       Keep the runtimes on the wrapper's version: the native library and the wrapper are released together. -->
+  <PropertyGroup>
+    <OpenCvSharpVersion>4.14.0.20261127</OpenCvSharpVersion>
+  </PropertyGroup>
+  <ItemGroup Label="OpenCvSharp (Viga.Camera)">
+    <PackageVersion Include="OpenCvSharp4" Version="$(OpenCvSharpVersion)" />
+    <PackageVersion Include="OpenCvSharp4.runtime.win" Version="$(OpenCvSharpVersion)" />
+    <PackageVersion Include="OpenCvSharp4.official.runtime.linux-x64" Version="$(OpenCvSharpVersion)" />
+    <PackageVersion Include="OpenCvSharp4.runtime.osx.x64" Version="$(OpenCvSharpVersion)" />
+    <PackageVersion Include="OpenCvSharp4.runtime.osx.arm64" Version="$(OpenCvSharpVersion)" />
+  </ItemGroup>
+
+  <!-- Other third-party packages (AWS SDK, ...) are added here when the package that needs them is created. -->
+</Project>

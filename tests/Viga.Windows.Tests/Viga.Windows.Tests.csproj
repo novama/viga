@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Most tests replace WMI and the registry with fakes and run on every OS; the tests that read the real machine
+       skip off Windows. CA1416 would flag every call into the Windows-only package. -->
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Viga.Windows\Viga.Windows.csproj" />
+  </ItemGroup>
+
+</Project>

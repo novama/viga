@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Title>Viga.Windows</Title>
+    <Description>Windows information without UI: a hardware fingerprint and hardware details from WMI, the Windows release, the installed .NET Framework, and the current user and groups.</Description>
+    <PackageTags>utilities;windows;wmi;hardware;fingerprint;machine-id;registry;active-directory</PackageTags>
+  </PropertyGroup>
+
+  <!-- net10.0, not net10.0-windows: nothing here needs the Windows desktop SDK. Callers get CA1416 warnings
+       from the attribute when they call it without checking OperatingSystem.IsWindows(). -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+      <_Parameter1>windows</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.DirectoryServices.AccountManagement" />
+    <PackageReference Include="System.Management" />
+  </ItemGroup>
+
+</Project>
