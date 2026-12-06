@@ -2,8 +2,10 @@
 # Dependabot
 #
 # Purpose:  Weekly pull requests for NuGet packages and GitHub Actions.
-# Notes:    Microsoft.Extensions stays on the major that matches the target
-#           framework (net10.0 -> 10.x), so its major updates are ignored.
+# Notes:    Packages released with .NET (Microsoft.Extensions.*, System.*) and
+#           those whose major follows them (Serilog.Extensions.Logging) stay on
+#           the major of the target framework (net10.0 -> 10.x): their major
+#           updates are ignored, and their patches come in one group.
 #           Every update waits 7 days after its release (cooldown), so a bad
 #           or compromised release is usually caught first.
 # =============================================================================
@@ -18,11 +20,15 @@ updates:
       default-days: 7
     groups:
       microsoft-extensions:
-        patterns: ['Microsoft.Extensions.*']
+        patterns: ['Microsoft.Extensions.*', 'System.*']
       testing:
         patterns: ['xunit*', 'Shouldly', 'Microsoft.Testing.*']
     ignore:
       - dependency-name: 'Microsoft.Extensions.*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'System.*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'Serilog.Extensions.Logging'
         update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
