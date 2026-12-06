@@ -1,0 +1,54 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+*.nupkg
+*.snupkg
+*.binlog
+mono_crash.*
+
+# Test and coverage output
+[Tt]est[Rr]esult*/
+TestResult.xml
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+BenchmarkDotNet.Artifacts/
+
+# IDE and user state
+.vs/
+.idea/
+.vscode/
+*.code-workspace
+.history/
+.localhistory/
+.vshistory/
+_ReSharper*/
+*.user
+*.rsuser
+*.suo
+*.userprefs
+*.DotSettings.user
+*.sln.iml
+*.swp
+*.swo
+*.tmp
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*~
+
+# Logs and local secrets
+*.log
+[Ll]ogs/
+.env
+.env.*
+appsettings.*.local.json
+*.pfx
+*.snk.private
