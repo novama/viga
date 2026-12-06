@@ -1,0 +1,17 @@
+# Overrides for test projects (copy to tests/.editorconfig).
+
+[*.cs]
+# Test methods are not public API; XML docs are not required.
+# (GenerateDocumentationFile stays on: IDE0005 needs it to run during build.)
+dotnet_diagnostic.CS1591.severity = none
+# Test names use Method_Scenario_ExpectedResult.
+dotnet_diagnostic.CA1707.severity = none
+# xUnit tests must not use ConfigureAwait(false) (xUnit1030).
+dotnet_diagnostic.CA2007.severity = none
+# Test classes are public by xUnit convention.
+dotnet_diagnostic.CA1515.severity = none
+# Log message delegates are not needed in tests.
+dotnet_diagnostic.CA1848.severity = none
+# Inline expected values and interface-typed variables are deliberate in tests; these are performance rules.
+dotnet_diagnostic.CA1861.severity = none
+dotnet_diagnostic.CA1859.severity = none

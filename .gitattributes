@@ -23,3 +23,7 @@
 *.snupkg binary
 *.woff binary
 *.woff2 binary
+
+# Files written by tools: GitHub shows their diffs collapsed in pull requests and leaves them out
+# of the language statistics. Git versions and diffs them as usual.
+**/packages.lock.json linguist-generated=true

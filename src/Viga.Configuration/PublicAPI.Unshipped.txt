@@ -1,0 +1,34 @@
+#nullable enable
+Viga.Configuration.ConfigurationException
+Viga.Configuration.ConfigurationException.ConfigurationException() -> void
+Viga.Configuration.ConfigurationException.ConfigurationException(string! message) -> void
+Viga.Configuration.ConfigurationException.ConfigurationException(string! message, System.Exception? innerException) -> void
+Viga.Configuration.KeyValueFileConfigurationExtensions
+Viga.Configuration.KeyValueFileConfigurationExtensions.extension(Microsoft.Extensions.Configuration.IConfigurationBuilder!)
+Viga.Configuration.KeyValueFileConfigurationExtensions.extension(Microsoft.Extensions.Configuration.IConfigurationBuilder!).AddKeyValueFile(string! path) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+Viga.Configuration.KeyValueFileConfigurationExtensions.extension(Microsoft.Extensions.Configuration.IConfigurationBuilder!).AddKeyValueFile(string! path, bool optional) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+Viga.Configuration.KeyValueFileConfigurationExtensions.extension(Microsoft.Extensions.Configuration.IConfigurationBuilder!).AddKeyValueFile(string! path, bool optional, bool reloadOnChange) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+Viga.Configuration.KeyValueFileConfigurationExtensions.extension(Microsoft.Extensions.Configuration.IConfigurationBuilder!).AddKeyValueFile(System.Action<Viga.Configuration.KeyValueFileConfigurationSource!>! configureSource) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+Viga.Configuration.KeyValueFileConfigurationSource
+Viga.Configuration.KeyValueFileConfigurationSource.KeyValueFileConfigurationSource() -> void
+Viga.Configuration.SettingsServiceCollectionExtensions
+Viga.Configuration.SettingsServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!)
+Viga.Configuration.SettingsServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddSettings<T>(Microsoft.Extensions.Configuration.IConfiguration! configuration) -> T!
+Viga.Configuration.SettingsServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddSettings<T>(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> T!
+Viga.Configuration.SettingsServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).TryAddSettings<T>(Microsoft.Extensions.Configuration.IConfiguration! configuration, out T? settings) -> bool
+Viga.Configuration.SettingsServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).TryAddSettings<T>(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, out T? settings) -> bool
+Viga.Configuration.VariableSubstitutionExtensions
+Viga.Configuration.VariableSubstitutionExtensions.extension(Microsoft.Extensions.Configuration.IConfigurationBuilder!)
+Viga.Configuration.VariableSubstitutionExtensions.extension(Microsoft.Extensions.Configuration.IConfigurationBuilder!).SubstituteVariables() -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+Viga.Configuration.VariableSubstitutionExtensions.extension(Microsoft.Extensions.Configuration.IConfigurationBuilder!).SubstituteVariables(System.Func<string!, string?>! variables) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+override Viga.Configuration.KeyValueFileConfigurationSource.Build(Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> Microsoft.Extensions.Configuration.IConfigurationProvider!
+static Viga.Configuration.KeyValueFileConfigurationExtensions.AddKeyValueFile(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, string! path) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+static Viga.Configuration.KeyValueFileConfigurationExtensions.AddKeyValueFile(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, string! path, bool optional) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+static Viga.Configuration.KeyValueFileConfigurationExtensions.AddKeyValueFile(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, string! path, bool optional, bool reloadOnChange) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+static Viga.Configuration.KeyValueFileConfigurationExtensions.AddKeyValueFile(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, System.Action<Viga.Configuration.KeyValueFileConfigurationSource!>! configureSource) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+static Viga.Configuration.SettingsServiceCollectionExtensions.AddSettings<T>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration) -> T!
+static Viga.Configuration.SettingsServiceCollectionExtensions.AddSettings<T>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> T!
+static Viga.Configuration.SettingsServiceCollectionExtensions.TryAddSettings<T>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, out T? settings) -> bool
+static Viga.Configuration.SettingsServiceCollectionExtensions.TryAddSettings<T>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, out T? settings) -> bool
+static Viga.Configuration.VariableSubstitutionExtensions.SubstituteVariables(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+static Viga.Configuration.VariableSubstitutionExtensions.SubstituteVariables(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, System.Func<string!, string?>! variables) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!

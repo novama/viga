@@ -1,0 +1,15 @@
+# =============================================================================
+# zizmor configuration
+#
+# Purpose:  Accept the first-party novama/gh-actions actions by their moving
+#           major tag (@v1) while v1 is being tested; every other action stays
+#           pinned to a commit SHA.
+# Notes:    Remove the novama entry once the workflows pin gh-actions releases
+#           by SHA (github-actions-conventions, "Pinning dependencies").
+# =============================================================================
+
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        'novama/*': ref-pin

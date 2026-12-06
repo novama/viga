@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Viga/Viga.csproj" />
+    <Project Path="src/Viga.Camera/Viga.Camera.csproj" />
+    <Project Path="src/Viga.Configuration/Viga.Configuration.csproj" />
+    <Project Path="src/Viga.Hosting/Viga.Hosting.csproj" />
+    <Project Path="src/Viga.IO/Viga.IO.csproj" />
+    <Project Path="src/Viga.Logging/Viga.Logging.csproj" />
+    <Project Path="src/Viga.Logging.Serilog/Viga.Logging.Serilog.csproj" />
+    <Project Path="src/Viga.Windows/Viga.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Viga.Camera.Tests/Viga.Camera.Tests.csproj" />
+    <Project Path="tests/Viga.Configuration.Tests/Viga.Configuration.Tests.csproj" />
+    <Project Path="tests/Viga.Hosting.Tests/Viga.Hosting.Tests.csproj" />
+    <Project Path="tests/Viga.IO.Tests/Viga.IO.Tests.csproj" />
+    <Project Path="tests/Viga.Logging.Tests/Viga.Logging.Tests.csproj" />
+    <Project Path="tests/Viga.Logging.Serilog.Tests/Viga.Logging.Serilog.Tests.csproj" />
+    <Project Path="tests/Viga.Tests/Viga.Tests.csproj" />
+    <Project Path="tests/Viga.Windows.Tests/Viga.Windows.Tests.csproj" />
+  </Folder>
+  <Folder Name="/_build/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+    <File Path=".editorconfig" />
+  </Folder>
+</Solution>

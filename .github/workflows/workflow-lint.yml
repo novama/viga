@@ -1,0 +1,57 @@
+# =============================================================================
+# Workflow Lint
+#
+# Purpose:  Check the workflows for mistakes (actionlint, with shellcheck) and
+#           security findings (zizmor).
+# Triggers: every pull request (it is a required check of the main-branch
+#           ruleset, and a required check that never runs blocks the pull
+#           request), pushes to main that touch .github/, manual
+#           runs.
+# Requires: nothing beyond the read-only token.
+# Notes:    actionlint and zizmor are pinned by version so a new release (with
+#           new audits) cannot fail an unrelated pull request; update them on
+#           purpose. Audit exceptions live in .github/zizmor.yml.
+# =============================================================================
+
+name: Workflow Lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['.github/**']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lint:
+    name: Lint workflows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run actionlint
+        uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -color
+
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false # private repositories on the Free plan have no code scanning
+          annotations: true
+          version: 1.33.1
