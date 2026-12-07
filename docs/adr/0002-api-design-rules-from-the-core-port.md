@@ -56,6 +56,6 @@ porting and applied to the whole core in a final review. Packages ported later f
 ## Consequences
 
 - Migrating from Novutils 1.x takes more than changing `using` directives. The package CHANGELOG is the
-  migration guide, and the `codebase-migration` skill applies its tables mechanically.
-- New members and packages are reviewed against these rules before release; the `dotnet-conventions`
-  skill carries them as general guidance for other repositories.
+  migration guide, and its tables are precise enough to apply mechanically.
+- New members and packages are reviewed against these rules before release; the maintainer's
+  conventions carry them as general guidance for other repositories.
