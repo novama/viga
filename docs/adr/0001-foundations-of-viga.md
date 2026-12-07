@@ -33,8 +33,9 @@ renamed, moved to domain namespaces or removed in favor of .NET.
      Viga is released. The package CHANGELOGs are the migration guide.
 4. **SemVer, not CalVer**, for all packages.
 5. **SDK 10.0.404** pinned in `global.json`; tests run on Microsoft.Testing.Platform.
-6. **Conventions live in the `dotnet-conventions` skill** (`novama/ai-skills`), which is the
-   source of truth for layout, style, API design, testing and release rules.
+6. **Conventions are kept by the maintainer outside this repository**, as the source of truth for
+   layout, style, API design, testing and release rules; `AGENTS.md` and the README carry what
+   applies here.
 7. **LF line endings everywhere** (`eol=lf` in `.gitattributes`, CRLF only for Windows scripts;
    `end_of_line = lf` in `.editorconfig`), so the working tree does not depend on `core.autocrlf`.
 
