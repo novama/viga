@@ -1,1 +1,180 @@
 #nullable enable
+const Viga.IO.Paths.FileNameExtensions.MaxFileNameLength = 255 -> int
+override Viga.IO.FileSystem.FileChange.Equals(object? obj) -> bool
+override Viga.IO.FileSystem.FileChange.GetHashCode() -> int
+override Viga.IO.FileSystem.FileChange.ToString() -> string!
+static Viga.IO.Checksums.Adler32.HashToUInt32(System.ReadOnlySpan<byte> source) -> uint
+static Viga.IO.Checksums.Crc16.HashToUInt16(System.ReadOnlySpan<byte> source, Viga.IO.Checksums.Crc16Variant! variant) -> ushort
+static Viga.IO.Checksums.Crc16Variant.Arc.get -> Viga.IO.Checksums.Crc16Variant!
+static Viga.IO.Checksums.Crc16Variant.Ibm3740.get -> Viga.IO.Checksums.Crc16Variant!
+static Viga.IO.Checksums.Crc16Variant.Modbus.get -> Viga.IO.Checksums.Crc16Variant!
+static Viga.IO.Checksums.Crc16Variant.XModem.get -> Viga.IO.Checksums.Crc16Variant!
+static Viga.IO.Checksums.Xor16.HashToUInt16(System.ReadOnlySpan<byte> source) -> ushort
+static Viga.IO.Checksums.Xor32.HashToUInt32(System.ReadOnlySpan<byte> source) -> uint
+static Viga.IO.Checksums.Xor64.HashToUInt64(System.ReadOnlySpan<byte> source) -> ulong
+static Viga.IO.Checksums.Xor8.HashToByte(System.ReadOnlySpan<byte> source) -> byte
+static Viga.IO.FileSystem.AtomicFile.WriteAllBytesAsync(string! path, System.ReadOnlyMemory<byte> bytes, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+static Viga.IO.FileSystem.AtomicFile.WriteAllTextAsync(string! path, string! contents, System.Text.Encoding! encoding, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+static Viga.IO.FileSystem.AtomicFile.WriteAsync(string! path, System.Func<System.IO.Stream!, System.Threading.CancellationToken, System.Threading.Tasks.Task!>! write, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+static Viga.IO.FileSystem.FileAvailability.CanOpen(string! path, System.IO.FileAccess access, System.IO.FileShare share) -> bool
+static Viga.IO.FileSystem.FileAvailability.CanRead(string! path) -> bool
+static Viga.IO.FileSystem.FileAvailability.CanReadExclusively(string! path) -> bool
+static Viga.IO.FileSystem.FileAvailability.CanWrite(string! path) -> bool
+static Viga.IO.FileSystem.FileAvailability.WaitUntilCanOpenAsync(string! path, System.IO.FileAccess access, System.IO.FileShare share, System.TimeSpan timeout, System.TimeProvider! timeProvider, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<bool>!
+static Viga.IO.FileSystem.FileChange.operator !=(Viga.IO.FileSystem.FileChange? left, Viga.IO.FileSystem.FileChange? right) -> bool
+static Viga.IO.FileSystem.FileChange.operator ==(Viga.IO.FileSystem.FileChange? left, Viga.IO.FileSystem.FileChange? right) -> bool
+static Viga.IO.FileSystem.FileClaim.TryClaim(string! path, string! claimDirectory, out string? claimedPath) -> bool
+static Viga.IO.FileSystem.FileClaim.TryClaimDirectory(string! path, string! claimDirectory, out string? claimedPath) -> bool
+static Viga.IO.Paths.FileNameExtensions.ContainsInvalidFileNameChars(this string! name) -> bool
+static Viga.IO.Paths.FileNameExtensions.IsValidFileName(this string? name) -> bool
+static Viga.IO.Paths.FileNameExtensions.RemoveInvalidFileNameChars(this string! name) -> string!
+static Viga.IO.Paths.FileNameExtensions.ReplaceInvalidFileNameChars(this string! name, char replacement) -> string!
+static Viga.IO.Paths.FileNameExtensions.ToValidFileName(this string! name, char replacement) -> string!
+static Viga.IO.Paths.FilePaths.Abbreviate(string! path, int maxLength) -> string!
+static Viga.IO.Paths.FilePaths.EnsureTrailingSeparator(string! path) -> string!
+static Viga.IO.Paths.FilePaths.GetUniqueFilePath(string! path) -> string!
+static Viga.IO.Paths.FilePaths.GetUniqueFilePathByBinarySearch(string! path) -> string!
+static Viga.IO.Paths.FilePaths.IsValidPath(string? path) -> bool
+static Viga.IO.Paths.FilePaths.IsWithinDirectory(string! path, string! directory) -> bool
+static Viga.IO.Paths.FilePaths.RemoveRoot(string! path) -> string!
+static Viga.IO.Paths.FilePaths.ToValidPath(string! path, char replacement) -> string!
+static Viga.IO.Streams.StreamExtensions.ReadToEnd(this System.IO.Stream! source) -> byte[]!
+static Viga.IO.Streams.StreamExtensions.ReadToEndAsync(this System.IO.Stream! source, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<byte[]!>!
+Viga.IO.Checksums.Adler32
+Viga.IO.Checksums.Adler32.Adler32() -> void
+Viga.IO.Checksums.Adler32.Append(System.ReadOnlySpan<byte> source) -> void
+Viga.IO.Checksums.Adler32.GetCurrentHashAsUInt32() -> uint
+Viga.IO.Checksums.Adler32.Reset() -> void
+Viga.IO.Checksums.Crc16
+Viga.IO.Checksums.Crc16.Append(System.ReadOnlySpan<byte> source) -> void
+Viga.IO.Checksums.Crc16.Crc16(Viga.IO.Checksums.Crc16Variant! variant) -> void
+Viga.IO.Checksums.Crc16.GetCurrentHashAsUInt16() -> ushort
+Viga.IO.Checksums.Crc16.Reset() -> void
+Viga.IO.Checksums.Crc16.Variant.get -> Viga.IO.Checksums.Crc16Variant!
+Viga.IO.Checksums.Crc16Variant
+Viga.IO.Checksums.Crc16Variant.Crc16Variant(ushort polynomial, ushort initialValue, bool reflected, ushort finalXor) -> void
+Viga.IO.Checksums.Crc16Variant.FinalXor.get -> ushort
+Viga.IO.Checksums.Crc16Variant.InitialValue.get -> ushort
+Viga.IO.Checksums.Crc16Variant.Polynomial.get -> ushort
+Viga.IO.Checksums.Crc16Variant.Reflected.get -> bool
+Viga.IO.Checksums.Xor16
+Viga.IO.Checksums.Xor16.Append(System.ReadOnlySpan<byte> source) -> void
+Viga.IO.Checksums.Xor16.Append(ushort value) -> void
+Viga.IO.Checksums.Xor16.GetCurrentHashAsUInt16() -> ushort
+Viga.IO.Checksums.Xor16.Reset() -> void
+Viga.IO.Checksums.Xor16.Xor16() -> void
+Viga.IO.Checksums.Xor32
+Viga.IO.Checksums.Xor32.Append(System.ReadOnlySpan<byte> source) -> void
+Viga.IO.Checksums.Xor32.Append(uint value) -> void
+Viga.IO.Checksums.Xor32.GetCurrentHashAsUInt32() -> uint
+Viga.IO.Checksums.Xor32.Reset() -> void
+Viga.IO.Checksums.Xor32.Xor32() -> void
+Viga.IO.Checksums.Xor64
+Viga.IO.Checksums.Xor64.Append(System.ReadOnlySpan<byte> source) -> void
+Viga.IO.Checksums.Xor64.Append(ulong value) -> void
+Viga.IO.Checksums.Xor64.GetCurrentHashAsUInt64() -> ulong
+Viga.IO.Checksums.Xor64.Reset() -> void
+Viga.IO.Checksums.Xor64.Xor64() -> void
+Viga.IO.Checksums.Xor8
+Viga.IO.Checksums.Xor8.Append(byte value) -> void
+Viga.IO.Checksums.Xor8.Append(System.ReadOnlySpan<byte> source) -> void
+Viga.IO.Checksums.Xor8.GetCurrentHashAsByte() -> byte
+Viga.IO.Checksums.Xor8.Reset() -> void
+Viga.IO.Checksums.Xor8.Xor8() -> void
+Viga.IO.FileSystem.AtomicFile
+Viga.IO.FileSystem.ExistingFilesFoundEventArgs
+Viga.IO.FileSystem.ExistingFilesFoundEventArgs.ExistingFilesFoundEventArgs(System.Collections.Generic.IReadOnlyList<string!>! paths) -> void
+Viga.IO.FileSystem.ExistingFilesFoundEventArgs.Paths.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Viga.IO.FileSystem.ExistingFilesReport
+Viga.IO.FileSystem.ExistingFilesReport.None = 0 -> Viga.IO.FileSystem.ExistingFilesReport
+Viga.IO.FileSystem.ExistingFilesReport.OneByOne = 2 -> Viga.IO.FileSystem.ExistingFilesReport
+Viga.IO.FileSystem.ExistingFilesReport.Together = 1 -> Viga.IO.FileSystem.ExistingFilesReport
+Viga.IO.FileSystem.FileAvailability
+Viga.IO.FileSystem.FileChange
+Viga.IO.FileSystem.FileChange.<Clone>$() -> Viga.IO.FileSystem.FileChange!
+Viga.IO.FileSystem.FileChange.Deconstruct(out Viga.IO.FileSystem.FileChangeKind Kind, out string! FullPath, out string? OldFullPath) -> void
+Viga.IO.FileSystem.FileChange.Equals(Viga.IO.FileSystem.FileChange? other) -> bool
+Viga.IO.FileSystem.FileChange.FileChange(Viga.IO.FileSystem.FileChangeKind Kind, string! FullPath, string? OldFullPath = null) -> void
+Viga.IO.FileSystem.FileChange.FullPath.get -> string!
+Viga.IO.FileSystem.FileChange.FullPath.init -> void
+Viga.IO.FileSystem.FileChange.Kind.get -> Viga.IO.FileSystem.FileChangeKind
+Viga.IO.FileSystem.FileChange.Kind.init -> void
+Viga.IO.FileSystem.FileChange.OldFullPath.get -> string?
+Viga.IO.FileSystem.FileChange.OldFullPath.init -> void
+Viga.IO.FileSystem.FileChangeKind
+Viga.IO.FileSystem.FileChangeKind.Changed = 1 -> Viga.IO.FileSystem.FileChangeKind
+Viga.IO.FileSystem.FileChangeKind.Created = 0 -> Viga.IO.FileSystem.FileChangeKind
+Viga.IO.FileSystem.FileChangeKind.Deleted = 2 -> Viga.IO.FileSystem.FileChangeKind
+Viga.IO.FileSystem.FileChangeKind.Existing = 4 -> Viga.IO.FileSystem.FileChangeKind
+Viga.IO.FileSystem.FileChangeKind.Ready = 5 -> Viga.IO.FileSystem.FileChangeKind
+Viga.IO.FileSystem.FileChangeKind.Renamed = 3 -> Viga.IO.FileSystem.FileChangeKind
+Viga.IO.FileSystem.FileClaim
+Viga.IO.FileSystem.FileReadyEventArgs
+Viga.IO.FileSystem.FileReadyEventArgs.FileReadyEventArgs(string! fullPath) -> void
+Viga.IO.FileSystem.FileReadyEventArgs.FullPath.get -> string!
+Viga.IO.FileSystem.FileWatcher
+Viga.IO.FileSystem.FileWatcher.Changed -> System.EventHandler<System.IO.FileSystemEventArgs!>?
+Viga.IO.FileSystem.FileWatcher.Created -> System.EventHandler<System.IO.FileSystemEventArgs!>?
+Viga.IO.FileSystem.FileWatcher.Deleted -> System.EventHandler<System.IO.FileSystemEventArgs!>?
+Viga.IO.FileSystem.FileWatcher.Dispose() -> void
+Viga.IO.FileSystem.FileWatcher.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Viga.IO.FileSystem.FileWatcher.Error -> System.EventHandler<System.IO.ErrorEventArgs!>?
+Viga.IO.FileSystem.FileWatcher.ExistingFilesFound -> System.EventHandler<Viga.IO.FileSystem.ExistingFilesFoundEventArgs!>?
+Viga.IO.FileSystem.FileWatcher.FileReady -> System.EventHandler<Viga.IO.FileSystem.FileReadyEventArgs!>?
+Viga.IO.FileSystem.FileWatcher.FileWatcher(Viga.IO.FileSystem.FileWatcherOptions! options, System.TimeProvider! timeProvider, Microsoft.Extensions.Logging.ILogger<Viga.IO.FileSystem.FileWatcher!>! logger) -> void
+Viga.IO.FileSystem.FileWatcher.HandlerFailed -> System.EventHandler<Viga.IO.FileSystem.FileWatcherHandlerFailedEventArgs!>?
+Viga.IO.FileSystem.FileWatcher.IsRunning.get -> bool
+Viga.IO.FileSystem.FileWatcher.Name.get -> string!
+Viga.IO.FileSystem.FileWatcher.Path.get -> string!
+Viga.IO.FileSystem.FileWatcher.Renamed -> System.EventHandler<System.IO.RenamedEventArgs!>?
+Viga.IO.FileSystem.FileWatcher.Start() -> void
+Viga.IO.FileSystem.FileWatcher.Stop() -> void
+Viga.IO.FileSystem.FileWatcher.Subscribe(System.Func<Viga.IO.FileSystem.FileChange!, System.Threading.CancellationToken, System.Threading.Tasks.Task!>! handler) -> System.IDisposable!
+Viga.IO.FileSystem.FileWatcherHandlerFailedEventArgs
+Viga.IO.FileSystem.FileWatcherHandlerFailedEventArgs.EventName.get -> string!
+Viga.IO.FileSystem.FileWatcherHandlerFailedEventArgs.Exception.get -> System.Exception!
+Viga.IO.FileSystem.FileWatcherHandlerFailedEventArgs.FileWatcherHandlerFailedEventArgs(string! eventName, System.Exception! exception) -> void
+Viga.IO.FileSystem.FileWatcherOptions
+Viga.IO.FileSystem.FileWatcherOptions.DirectoryCheckInterval.get -> System.TimeSpan
+Viga.IO.FileSystem.FileWatcherOptions.DirectoryCheckInterval.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.DuplicateEventWindow.get -> System.TimeSpan
+Viga.IO.FileSystem.FileWatcherOptions.DuplicateEventWindow.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.FileWatcherOptions() -> void
+Viga.IO.FileSystem.FileWatcherOptions.Filters.get -> System.Collections.Generic.IList<string!>!
+Viga.IO.FileSystem.FileWatcherOptions.IncludeSubdirectories.get -> bool
+Viga.IO.FileSystem.FileWatcherOptions.IncludeSubdirectories.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.InternalBufferSize.get -> int
+Viga.IO.FileSystem.FileWatcherOptions.InternalBufferSize.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.MaxPendingChanges.get -> int
+Viga.IO.FileSystem.FileWatcherOptions.MaxPendingChanges.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.Name.get -> string?
+Viga.IO.FileSystem.FileWatcherOptions.Name.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.NotifyFilter.get -> System.IO.NotifyFilters
+Viga.IO.FileSystem.FileWatcherOptions.NotifyFilter.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.Path.get -> string!
+Viga.IO.FileSystem.FileWatcherOptions.Path.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.PeriodicRescanInterval.get -> System.TimeSpan
+Viga.IO.FileSystem.FileWatcherOptions.PeriodicRescanInterval.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.ReadyQuietPeriod.get -> System.TimeSpan
+Viga.IO.FileSystem.FileWatcherOptions.ReadyQuietPeriod.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.RecoveryInterval.get -> System.TimeSpan
+Viga.IO.FileSystem.FileWatcherOptions.RecoveryInterval.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.ReportExistingFiles.get -> Viga.IO.FileSystem.ExistingFilesReport
+Viga.IO.FileSystem.FileWatcherOptions.ReportExistingFiles.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.ReportReadyFiles.get -> bool
+Viga.IO.FileSystem.FileWatcherOptions.ReportReadyFiles.set -> void
+Viga.IO.FileSystem.FileWatcherOptions.RescanAfterEventLoss.get -> bool
+Viga.IO.FileSystem.FileWatcherOptions.RescanAfterEventLoss.set -> void
+Viga.IO.Paths.FileNameExtensions
+Viga.IO.Paths.FileNameExtensions.extension(string!)
+Viga.IO.Paths.FileNameExtensions.extension(string!).ContainsInvalidFileNameChars() -> bool
+Viga.IO.Paths.FileNameExtensions.extension(string!).RemoveInvalidFileNameChars() -> string!
+Viga.IO.Paths.FileNameExtensions.extension(string!).ReplaceInvalidFileNameChars(char replacement) -> string!
+Viga.IO.Paths.FileNameExtensions.extension(string!).ToValidFileName(char replacement) -> string!
+Viga.IO.Paths.FileNameExtensions.extension(string?)
+Viga.IO.Paths.FileNameExtensions.extension(string?).IsValidFileName() -> bool
+Viga.IO.Paths.FilePaths
+Viga.IO.Streams.StreamExtensions
+Viga.IO.Streams.StreamExtensions.extension(System.IO.Stream!)
+Viga.IO.Streams.StreamExtensions.extension(System.IO.Stream!).ReadToEnd() -> byte[]!
+Viga.IO.Streams.StreamExtensions.extension(System.IO.Stream!).ReadToEndAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<byte[]!>!

@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
 This package targets .NET 10 only. This package replaces the non-UI part of Novutils.Sys.Win 1.x: the hardware
 identifier, the Windows release, the .NET Framework version and the current user. It targets `net10.0` with
 `[SupportedOSPlatform("windows")]` instead of `net*-windows`, so it needs no Windows desktop SDK.

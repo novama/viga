@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
 This package targets .NET 10 only. This package replaces Novutils.Extensions.Configuration 1.x. It keeps only what
 Microsoft.Extensions.Configuration and the generic host do not already do.
 

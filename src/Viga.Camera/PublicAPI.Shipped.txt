@@ -1,1 +1,82 @@
 #nullable enable
+override Viga.Camera.CameraDevice.Equals(object? obj) -> bool
+override Viga.Camera.CameraDevice.GetHashCode() -> int
+override Viga.Camera.CameraDevice.ToString() -> string!
+static Viga.Camera.CameraDevice.operator !=(Viga.Camera.CameraDevice? left, Viga.Camera.CameraDevice? right) -> bool
+static Viga.Camera.CameraDevice.operator ==(Viga.Camera.CameraDevice? left, Viga.Camera.CameraDevice? right) -> bool
+static Viga.Camera.CameraDevices.List() -> System.Collections.Generic.IReadOnlyList<Viga.Camera.CameraDevice!>!
+Viga.Camera.CameraCapture
+Viga.Camera.CameraCapture.CameraCapture(Viga.Camera.CameraCaptureOptions! options, System.TimeProvider! timeProvider, Microsoft.Extensions.Logging.ILogger<Viga.Camera.CameraCapture!>! logger) -> void
+Viga.Camera.CameraCapture.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Viga.Camera.CameraCapture.FrameCaptured -> System.EventHandler<Viga.Camera.CameraFrameEventArgs!>?
+Viga.Camera.CameraCapture.FrameSize.get -> OpenCvSharp.Size?
+Viga.Camera.CameraCapture.HandlerFailed -> System.EventHandler<Viga.Camera.CameraHandlerFailedEventArgs!>?
+Viga.Camera.CameraCapture.IsRunning.get -> bool
+Viga.Camera.CameraCapture.Name.get -> string!
+Viga.Camera.CameraCapture.StartAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+Viga.Camera.CameraCapture.StartRecording(string! path) -> Viga.Camera.CameraRecording!
+Viga.Camera.CameraCapture.StartRecording(string! path, OpenCvSharp.FourCC codec) -> Viga.Camera.CameraRecording!
+Viga.Camera.CameraCapture.StopAsync() -> System.Threading.Tasks.Task!
+Viga.Camera.CameraCapture.Stopped -> System.EventHandler<Viga.Camera.CameraStoppedEventArgs!>?
+Viga.Camera.CameraCapture.TakePictureAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Viga.Camera.CameraFrame!>!
+Viga.Camera.CameraCaptureOptions
+Viga.Camera.CameraCaptureOptions.CameraCaptureOptions() -> void
+Viga.Camera.CameraCaptureOptions.DeviceIndex.get -> int?
+Viga.Camera.CameraCaptureOptions.DeviceIndex.set -> void
+Viga.Camera.CameraCaptureOptions.DeviceName.get -> string?
+Viga.Camera.CameraCaptureOptions.DeviceName.set -> void
+Viga.Camera.CameraCaptureOptions.DisconnectedAfter.get -> System.TimeSpan
+Viga.Camera.CameraCaptureOptions.DisconnectedAfter.set -> void
+Viga.Camera.CameraCaptureOptions.FilePath.get -> string?
+Viga.Camera.CameraCaptureOptions.FilePath.set -> void
+Viga.Camera.CameraCaptureOptions.FrameHeight.get -> int?
+Viga.Camera.CameraCaptureOptions.FrameHeight.set -> void
+Viga.Camera.CameraCaptureOptions.FrameRate.get -> double?
+Viga.Camera.CameraCaptureOptions.FrameRate.set -> void
+Viga.Camera.CameraCaptureOptions.FrameWidth.get -> int?
+Viga.Camera.CameraCaptureOptions.FrameWidth.set -> void
+Viga.Camera.CameraCaptureOptions.Name.get -> string?
+Viga.Camera.CameraCaptureOptions.Name.set -> void
+Viga.Camera.CameraDevice
+Viga.Camera.CameraDevice.<Clone>$() -> Viga.Camera.CameraDevice!
+Viga.Camera.CameraDevice.CameraDevice(int Index, string! Name, string? Path) -> void
+Viga.Camera.CameraDevice.Deconstruct(out int Index, out string! Name, out string? Path) -> void
+Viga.Camera.CameraDevice.Equals(Viga.Camera.CameraDevice? other) -> bool
+Viga.Camera.CameraDevice.Index.get -> int
+Viga.Camera.CameraDevice.Index.init -> void
+Viga.Camera.CameraDevice.Name.get -> string!
+Viga.Camera.CameraDevice.Name.init -> void
+Viga.Camera.CameraDevice.Path.get -> string?
+Viga.Camera.CameraDevice.Path.init -> void
+Viga.Camera.CameraDevices
+Viga.Camera.CameraFrame
+Viga.Camera.CameraFrame.CapturedAt.get -> System.DateTimeOffset
+Viga.Camera.CameraFrame.Clone() -> Viga.Camera.CameraFrame!
+Viga.Camera.CameraFrame.Dispose() -> void
+Viga.Camera.CameraFrame.Encode(string! extension) -> byte[]!
+Viga.Camera.CameraFrame.Height.get -> int
+Viga.Camera.CameraFrame.Image.get -> OpenCvSharp.Mat!
+Viga.Camera.CameraFrame.Number.get -> long
+Viga.Camera.CameraFrame.Save(string! path) -> void
+Viga.Camera.CameraFrame.Width.get -> int
+Viga.Camera.CameraFrameEventArgs
+Viga.Camera.CameraFrameEventArgs.CameraFrameEventArgs(Viga.Camera.CameraFrame! frame) -> void
+Viga.Camera.CameraFrameEventArgs.Frame.get -> Viga.Camera.CameraFrame!
+Viga.Camera.CameraHandlerFailedEventArgs
+Viga.Camera.CameraHandlerFailedEventArgs.CameraHandlerFailedEventArgs(string! eventName, System.Exception! exception) -> void
+Viga.Camera.CameraHandlerFailedEventArgs.EventName.get -> string!
+Viga.Camera.CameraHandlerFailedEventArgs.Exception.get -> System.Exception!
+Viga.Camera.CameraRecording
+Viga.Camera.CameraRecording.Dispose() -> void
+Viga.Camera.CameraRecording.FramesWritten.get -> long
+Viga.Camera.CameraRecording.IsClosed.get -> bool
+Viga.Camera.CameraRecording.Path.get -> string!
+Viga.Camera.CameraStoppedEventArgs
+Viga.Camera.CameraStoppedEventArgs.CameraStoppedEventArgs(Viga.Camera.CameraStopReason reason, System.Exception? exception) -> void
+Viga.Camera.CameraStoppedEventArgs.Exception.get -> System.Exception?
+Viga.Camera.CameraStoppedEventArgs.Reason.get -> Viga.Camera.CameraStopReason
+Viga.Camera.CameraStopReason
+Viga.Camera.CameraStopReason.Disconnected = 1 -> Viga.Camera.CameraStopReason
+Viga.Camera.CameraStopReason.EndOfFile = 2 -> Viga.Camera.CameraStopReason
+Viga.Camera.CameraStopReason.Failed = 3 -> Viga.Camera.CameraStopReason
+Viga.Camera.CameraStopReason.Requested = 0 -> Viga.Camera.CameraStopReason
