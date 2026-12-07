@@ -63,6 +63,9 @@ workflow builds, tests and publishes only that package to nuget.org.
 
    `Viga.IO`, `Viga.Configuration`, `Viga.Camera` and `Viga.Windows` depend on no other Viga
    package and can be released in any order.
+4. Push at most three tags at a time, ideally one per push: GitHub creates no events, and so
+   starts no release, for a push of more than three tags. A tag pushed that way can be deleted
+   from GitHub and pushed again while it has no release yet.
 
 ## Support and contributions
 
