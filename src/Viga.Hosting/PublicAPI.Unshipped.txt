@@ -1,19 +1,1 @@
 #nullable enable
-Viga.Hosting.EnvironmentKind
-Viga.Hosting.EnvironmentKind.Acceptance = 4 -> Viga.Hosting.EnvironmentKind
-Viga.Hosting.EnvironmentKind.Development = 1 -> Viga.Hosting.EnvironmentKind
-Viga.Hosting.EnvironmentKind.Other = 0 -> Viga.Hosting.EnvironmentKind
-Viga.Hosting.EnvironmentKind.Production = 5 -> Viga.Hosting.EnvironmentKind
-Viga.Hosting.EnvironmentKind.Staging = 3 -> Viga.Hosting.EnvironmentKind
-Viga.Hosting.EnvironmentKind.Testing = 2 -> Viga.Hosting.EnvironmentKind
-Viga.Hosting.EnvironmentKindExtensions
-Viga.Hosting.EnvironmentKindExtensions.extension(Microsoft.Extensions.Hosting.IHostEnvironment!)
-Viga.Hosting.EnvironmentKindExtensions.extension(Microsoft.Extensions.Hosting.IHostEnvironment!).Kind.get -> Viga.Hosting.EnvironmentKind
-Viga.Hosting.EnvironmentKindExtensions.extension(Viga.Hosting.EnvironmentKind)
-Viga.Hosting.LifetimeLoggingServiceCollectionExtensions
-Viga.Hosting.LifetimeLoggingServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!)
-Viga.Hosting.LifetimeLoggingServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddLifetimeLogging() -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
-static Viga.Hosting.EnvironmentKindExtensions.extension(Viga.Hosting.EnvironmentKind).FromName(string! name) -> Viga.Hosting.EnvironmentKind
-static Viga.Hosting.EnvironmentKindExtensions.FromName(string! name) -> Viga.Hosting.EnvironmentKind
-static Viga.Hosting.EnvironmentKindExtensions.get_Kind(Microsoft.Extensions.Hosting.IHostEnvironment! environment) -> Viga.Hosting.EnvironmentKind
-static Viga.Hosting.LifetimeLoggingServiceCollectionExtensions.AddLifetimeLogging(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
 This package targets .NET 10 only and moves into the Viga repository, with its own version tags. The settings move
 to the new Viga.Logging package, which this one references.
 

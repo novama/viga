@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
 This package targets .NET 10 only. The checksum and path code is new, written from the published
 specifications and from the documented behavior of Novutils 1.x. The checksums give the same results as Novutils 1.x, except
 where Novutils 1.x was wrong: XOR of a range whose length is not a whole number of words, and Adler-32 of long data

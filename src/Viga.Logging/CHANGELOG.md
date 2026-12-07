@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
 This package targets .NET 10 only. This package is new: it holds the settings that were in Novutils.Logging.Serilog
 1.x and the redaction of sensitive data, and depends on no logging library. Its first release is 1.0.0, like the rest
 of Viga.

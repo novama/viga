@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
 This package targets .NET 10 only. This package replaces the camera engine inside the `CameraControl` WinForms control
 and the DirectShow device list of Novutils.Sys.Win 1.x. It has no UI, and it runs on Windows, Linux and macOS.
 

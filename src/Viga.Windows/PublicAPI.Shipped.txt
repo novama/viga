@@ -1,1 +1,122 @@
 #nullable enable
+override Viga.Windows.Accounts.DirectoryUserInfo.Equals(object? obj) -> bool
+override Viga.Windows.Accounts.DirectoryUserInfo.GetHashCode() -> int
+override Viga.Windows.Accounts.DirectoryUserInfo.ToString() -> string!
+override Viga.Windows.Accounts.WindowsUserInfo.Equals(object? obj) -> bool
+override Viga.Windows.Accounts.WindowsUserInfo.GetHashCode() -> int
+override Viga.Windows.Accounts.WindowsUserInfo.ToString() -> string!
+override Viga.Windows.DotNetFrameworkInstallation.Equals(object? obj) -> bool
+override Viga.Windows.DotNetFrameworkInstallation.GetHashCode() -> int
+override Viga.Windows.DotNetFrameworkInstallation.ToString() -> string!
+override Viga.Windows.Hardware.HardwareInfo.Equals(object? obj) -> bool
+override Viga.Windows.Hardware.HardwareInfo.GetHashCode() -> int
+override Viga.Windows.Hardware.HardwareInfo.ToString() -> string!
+override Viga.Windows.WindowsRelease.Equals(object? obj) -> bool
+override Viga.Windows.WindowsRelease.GetHashCode() -> int
+override Viga.Windows.WindowsRelease.ToString() -> string!
+static Viga.Windows.Accounts.DirectoryUserInfo.operator !=(Viga.Windows.Accounts.DirectoryUserInfo? left, Viga.Windows.Accounts.DirectoryUserInfo? right) -> bool
+static Viga.Windows.Accounts.DirectoryUserInfo.operator ==(Viga.Windows.Accounts.DirectoryUserInfo? left, Viga.Windows.Accounts.DirectoryUserInfo? right) -> bool
+static Viga.Windows.Accounts.WindowsUserInfo.operator !=(Viga.Windows.Accounts.WindowsUserInfo? left, Viga.Windows.Accounts.WindowsUserInfo? right) -> bool
+static Viga.Windows.Accounts.WindowsUserInfo.operator ==(Viga.Windows.Accounts.WindowsUserInfo? left, Viga.Windows.Accounts.WindowsUserInfo? right) -> bool
+static Viga.Windows.Accounts.WindowsUsers.ReadCurrent() -> Viga.Windows.Accounts.WindowsUserInfo!
+static Viga.Windows.Accounts.WindowsUsers.ReadCurrentFromDirectory() -> Viga.Windows.Accounts.DirectoryUserInfo!
+static Viga.Windows.Accounts.WindowsUsers.ReadCurrentGroups() -> System.Collections.Generic.IReadOnlyList<string!>!
+static Viga.Windows.DotNetFrameworkInstallation.operator !=(Viga.Windows.DotNetFrameworkInstallation? left, Viga.Windows.DotNetFrameworkInstallation? right) -> bool
+static Viga.Windows.DotNetFrameworkInstallation.operator ==(Viga.Windows.DotNetFrameworkInstallation? left, Viga.Windows.DotNetFrameworkInstallation? right) -> bool
+static Viga.Windows.DotNetFrameworkInstallation.ReadInstalled() -> Viga.Windows.DotNetFrameworkInstallation?
+static Viga.Windows.Hardware.HardwareFingerprint.Compute(string! scope) -> string!
+static Viga.Windows.Hardware.HardwareFingerprint.Compute(string! scope, Viga.Windows.Hardware.HardwareComponents components) -> string!
+static Viga.Windows.Hardware.HardwareFingerprint.ReadIdentifiers() -> System.Collections.Generic.IReadOnlyDictionary<Viga.Windows.Hardware.HardwareComponents, System.Collections.Generic.IReadOnlyList<string!>!>!
+static Viga.Windows.Hardware.HardwareInfo.operator !=(Viga.Windows.Hardware.HardwareInfo? left, Viga.Windows.Hardware.HardwareInfo? right) -> bool
+static Viga.Windows.Hardware.HardwareInfo.operator ==(Viga.Windows.Hardware.HardwareInfo? left, Viga.Windows.Hardware.HardwareInfo? right) -> bool
+static Viga.Windows.Hardware.HardwareInfo.Read() -> Viga.Windows.Hardware.HardwareInfo!
+static Viga.Windows.WindowsRelease.operator !=(Viga.Windows.WindowsRelease? left, Viga.Windows.WindowsRelease? right) -> bool
+static Viga.Windows.WindowsRelease.operator ==(Viga.Windows.WindowsRelease? left, Viga.Windows.WindowsRelease? right) -> bool
+static Viga.Windows.WindowsRelease.ReadCurrent() -> Viga.Windows.WindowsRelease!
+Viga.Windows.Accounts.DirectoryUserInfo
+Viga.Windows.Accounts.DirectoryUserInfo.<Clone>$() -> Viga.Windows.Accounts.DirectoryUserInfo!
+Viga.Windows.Accounts.DirectoryUserInfo.Deconstruct(out string? DisplayName, out string? GivenName, out string? Surname, out string? EmailAddress) -> void
+Viga.Windows.Accounts.DirectoryUserInfo.DirectoryUserInfo(string? DisplayName, string? GivenName, string? Surname, string? EmailAddress) -> void
+Viga.Windows.Accounts.DirectoryUserInfo.DisplayName.get -> string?
+Viga.Windows.Accounts.DirectoryUserInfo.DisplayName.init -> void
+Viga.Windows.Accounts.DirectoryUserInfo.EmailAddress.get -> string?
+Viga.Windows.Accounts.DirectoryUserInfo.EmailAddress.init -> void
+Viga.Windows.Accounts.DirectoryUserInfo.Equals(Viga.Windows.Accounts.DirectoryUserInfo? other) -> bool
+Viga.Windows.Accounts.DirectoryUserInfo.GivenName.get -> string?
+Viga.Windows.Accounts.DirectoryUserInfo.GivenName.init -> void
+Viga.Windows.Accounts.DirectoryUserInfo.Surname.get -> string?
+Viga.Windows.Accounts.DirectoryUserInfo.Surname.init -> void
+Viga.Windows.Accounts.WindowsUserInfo
+Viga.Windows.Accounts.WindowsUserInfo.<Clone>$() -> Viga.Windows.Accounts.WindowsUserInfo!
+Viga.Windows.Accounts.WindowsUserInfo.Deconstruct(out string! Sid, out string! UserName, out string! Domain, out bool IsLocalAccount) -> void
+Viga.Windows.Accounts.WindowsUserInfo.Domain.get -> string!
+Viga.Windows.Accounts.WindowsUserInfo.Domain.init -> void
+Viga.Windows.Accounts.WindowsUserInfo.Equals(Viga.Windows.Accounts.WindowsUserInfo? other) -> bool
+Viga.Windows.Accounts.WindowsUserInfo.IsLocalAccount.get -> bool
+Viga.Windows.Accounts.WindowsUserInfo.IsLocalAccount.init -> void
+Viga.Windows.Accounts.WindowsUserInfo.Sid.get -> string!
+Viga.Windows.Accounts.WindowsUserInfo.Sid.init -> void
+Viga.Windows.Accounts.WindowsUserInfo.UserName.get -> string!
+Viga.Windows.Accounts.WindowsUserInfo.UserName.init -> void
+Viga.Windows.Accounts.WindowsUserInfo.WindowsUserInfo(string! Sid, string! UserName, string! Domain, bool IsLocalAccount) -> void
+Viga.Windows.Accounts.WindowsUsers
+Viga.Windows.DotNetFrameworkInstallation
+Viga.Windows.DotNetFrameworkInstallation.<Clone>$() -> Viga.Windows.DotNetFrameworkInstallation!
+Viga.Windows.DotNetFrameworkInstallation.Deconstruct(out System.Version! Version, out int Release) -> void
+Viga.Windows.DotNetFrameworkInstallation.DotNetFrameworkInstallation(System.Version! Version, int Release) -> void
+Viga.Windows.DotNetFrameworkInstallation.Equals(Viga.Windows.DotNetFrameworkInstallation? other) -> bool
+Viga.Windows.DotNetFrameworkInstallation.Release.get -> int
+Viga.Windows.DotNetFrameworkInstallation.Release.init -> void
+Viga.Windows.DotNetFrameworkInstallation.Version.get -> System.Version!
+Viga.Windows.DotNetFrameworkInstallation.Version.init -> void
+Viga.Windows.Hardware.HardwareComponents
+Viga.Windows.Hardware.HardwareComponents.All = Viga.Windows.Hardware.HardwareComponents.Default | Viga.Windows.Hardware.HardwareComponents.Disks | Viga.Windows.Hardware.HardwareComponents.VideoControllers | Viga.Windows.Hardware.HardwareComponents.NetworkAdapters -> Viga.Windows.Hardware.HardwareComponents
+Viga.Windows.Hardware.HardwareComponents.BaseBoard = 4 -> Viga.Windows.Hardware.HardwareComponents
+Viga.Windows.Hardware.HardwareComponents.Bios = 2 -> Viga.Windows.Hardware.HardwareComponents
+Viga.Windows.Hardware.HardwareComponents.Default = Viga.Windows.Hardware.HardwareComponents.Processor | Viga.Windows.Hardware.HardwareComponents.Bios | Viga.Windows.Hardware.HardwareComponents.BaseBoard | Viga.Windows.Hardware.HardwareComponents.SystemUuid -> Viga.Windows.Hardware.HardwareComponents
+Viga.Windows.Hardware.HardwareComponents.Disks = 16 -> Viga.Windows.Hardware.HardwareComponents
+Viga.Windows.Hardware.HardwareComponents.NetworkAdapters = 64 -> Viga.Windows.Hardware.HardwareComponents
+Viga.Windows.Hardware.HardwareComponents.None = 0 -> Viga.Windows.Hardware.HardwareComponents
+Viga.Windows.Hardware.HardwareComponents.Processor = 1 -> Viga.Windows.Hardware.HardwareComponents
+Viga.Windows.Hardware.HardwareComponents.SystemUuid = 8 -> Viga.Windows.Hardware.HardwareComponents
+Viga.Windows.Hardware.HardwareComponents.VideoControllers = 32 -> Viga.Windows.Hardware.HardwareComponents
+Viga.Windows.Hardware.HardwareFingerprint
+Viga.Windows.Hardware.HardwareInfo
+Viga.Windows.Hardware.HardwareInfo.<Clone>$() -> Viga.Windows.Hardware.HardwareInfo!
+Viga.Windows.Hardware.HardwareInfo.BaseBoardManufacturer.get -> string?
+Viga.Windows.Hardware.HardwareInfo.BaseBoardManufacturer.init -> void
+Viga.Windows.Hardware.HardwareInfo.BaseBoardProduct.get -> string?
+Viga.Windows.Hardware.HardwareInfo.BaseBoardProduct.init -> void
+Viga.Windows.Hardware.HardwareInfo.BiosManufacturer.get -> string?
+Viga.Windows.Hardware.HardwareInfo.BiosManufacturer.init -> void
+Viga.Windows.Hardware.HardwareInfo.BiosVersion.get -> string?
+Viga.Windows.Hardware.HardwareInfo.BiosVersion.init -> void
+Viga.Windows.Hardware.HardwareInfo.Disks.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Viga.Windows.Hardware.HardwareInfo.Disks.init -> void
+Viga.Windows.Hardware.HardwareInfo.Equals(Viga.Windows.Hardware.HardwareInfo? other) -> bool
+Viga.Windows.Hardware.HardwareInfo.HardwareInfo() -> void
+Viga.Windows.Hardware.HardwareInfo.Processors.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Viga.Windows.Hardware.HardwareInfo.Processors.init -> void
+Viga.Windows.Hardware.HardwareInfo.SystemManufacturer.get -> string?
+Viga.Windows.Hardware.HardwareInfo.SystemManufacturer.init -> void
+Viga.Windows.Hardware.HardwareInfo.SystemModel.get -> string?
+Viga.Windows.Hardware.HardwareInfo.SystemModel.init -> void
+Viga.Windows.Hardware.HardwareInfo.TotalPhysicalMemoryBytes.get -> long?
+Viga.Windows.Hardware.HardwareInfo.TotalPhysicalMemoryBytes.init -> void
+Viga.Windows.Hardware.HardwareInfo.VideoControllers.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Viga.Windows.Hardware.HardwareInfo.VideoControllers.init -> void
+Viga.Windows.WindowsRelease
+Viga.Windows.WindowsRelease.<Clone>$() -> Viga.Windows.WindowsRelease!
+Viga.Windows.WindowsRelease.Build.get -> int
+Viga.Windows.WindowsRelease.Build.init -> void
+Viga.Windows.WindowsRelease.Deconstruct(out string! ProductName, out string? DisplayVersion, out string? EditionId, out int Build, out int Revision) -> void
+Viga.Windows.WindowsRelease.DisplayVersion.get -> string?
+Viga.Windows.WindowsRelease.DisplayVersion.init -> void
+Viga.Windows.WindowsRelease.EditionId.get -> string?
+Viga.Windows.WindowsRelease.EditionId.init -> void
+Viga.Windows.WindowsRelease.Equals(Viga.Windows.WindowsRelease? other) -> bool
+Viga.Windows.WindowsRelease.ProductName.get -> string!
+Viga.Windows.WindowsRelease.ProductName.init -> void
+Viga.Windows.WindowsRelease.Revision.get -> int
+Viga.Windows.WindowsRelease.Revision.init -> void
+Viga.Windows.WindowsRelease.WindowsRelease(string! ProductName, string? DisplayVersion, string? EditionId, int Build, int Revision) -> void
