@@ -5,29 +5,18 @@
 ![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
 ![Dependencies none](https://img.shields.io/badge/Dependencies-none-2E7D32)
 
-Core building blocks for .NET applications: an `OperationResult` type for expected failures,
-focused extensions and common primitives. No external dependencies.
+Core building blocks for .NET applications: results for expected failures, focused extensions
+and common primitives. No external dependencies.
 
-## Install
+## Requirements
+
+.NET 10.
+
+## Installation
 
 ```shell
 dotnet add package Viga
 ```
-
-## Namespaces
-
-| Namespace | Contents |
-| --- | --- |
-| `Viga` | `OperationResult`, `OperationResult<T>`, `OperationError`; `AppInfo` |
-| `Viga.Collections` | Dictionary, list, array and sequence extensions |
-| `Viga.Comparisons` | Value bounds for any comparable type (`NotLessThan`, `NotGreaterThan`, `NotZero`...) |
-| `Viga.Diagnostics` | Exception extensions; running programs and checking processes (`Process.RunAsync`) |
-| `Viga.Interop` | Reading fixed-layout structures from a `BinaryReader` |
-| `Viga.Reflection` | Assembly metadata and embedded resources; member, type and enum extensions |
-| `Viga.Reflection.Objects` | Late-bound extensions on any object (`IsPropertyEqualTo`, `GetEnumValueOrDefault`) |
-| `Viga.Security` | Cryptographically secure random numbers, codes and strings |
-| `Viga.Text` | String, char and boolean extensions; file encoding detection; encoding names |
-| `Viga.Time` | Date extensions, testable "today" members on `TimeProvider`, date and time formats |
 
 ## Quick start
 
@@ -45,50 +34,19 @@ var message = ParsePort("8080").Match(
     errors => string.Join("; ", errors.Select(e => e.Message)));
 ```
 
-## Examples
+## Usage
 
-Dates: ranges that know whether their end is included, and "today" from an injectable clock.
+Use `OperationResult` for expected failures and inspect its value or errors explicitly.
+The package also includes collection, text, reflection, process, security and date/time utilities;
+see the usage guide for the namespace map and additional examples.
 
-```csharp
-using Viga.Time;
+## Documentation
 
-var day = invoice.IssuedAt.GetDateRange(0, 0, DateRangeEnd.Exclusive); // [00:00, next 00:00)
-var paidSameDay = day.Contains(invoice.PaidAt);
-var lastFriday = timeProvider.LastDayOfWeekInTheCurrentMonth(DayOfWeek.Friday);
-```
+- [Usage guide](https://github.com/novama/viga/blob/main/docs/packages/core.md)
+- [Changes and migration](https://github.com/novama/viga/blob/main/src/Viga/CHANGELOG.md)
 
-Processes: run a program, capture its output, cancel safely.
+## Support and license
 
-```csharp
-using System.Diagnostics;
-using Viga.Diagnostics;
-
-var result = await Process.RunAsync("git", ["rev-parse", "HEAD"], cancellationToken);
-var commit = result.Succeeded ? result.StandardOutput.Trim() : null;
-```
-
-Application and assembly metadata, and secure random codes.
-
-```csharp
-using Viga;
-using Viga.Reflection;
-using Viga.Security;
-
-var app = AppInfo.FromEntryAssembly();
-Console.WriteLine($"{app.ProductName} {app.SemanticVersion} on .NET {app.DotNetVersion}");
-
-var company = typeof(Program).Assembly.Company;
-var code = RandomGenerator.GetNumericCode(0, 999_999, "D6"); // "004821"
-```
-
-## Migrating from Novutils 1.x
-
-`CHANGELOG.md`, included in the package next to this README, is the migration guide: namespace moves, renamed members (with the
-reason), members replaced by .NET APIs (with the replacement) and behavior changes. Most changes
-fail at compile time; the few that could change results silently were turned into required
-arguments, so the compiler asks for a decision (for example `DateRangeEnd` and `Base64Encode`'s
-`Encoding`).
-
-## Compatibility
-
-Targets `net10.0`. Novutils 1.x remains available for .NET Framework 4.8 and .NET 8 consumers.
+Report bugs or ask questions through [GitHub issues](https://github.com/novama/viga/issues).
+For security reports, follow the [security policy](https://github.com/novama/viga/blob/main/SECURITY.md).
+Licensed under [MIT](https://github.com/novama/viga/blob/main/LICENSE).

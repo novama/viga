@@ -10,6 +10,7 @@ public partial class ReadmeTests
     {
         var root = FindRepositoryRoot();
         var readme = File.ReadAllText(Path.Combine(root, "src", "Viga", "README.md"));
+        readme += "\n" + File.ReadAllText(Path.Combine(root, "docs", "packages", "core.md"));
         var compiled = File.ReadAllLines(Path.Combine(root, "tests", "Viga.Tests", "Docs", "ReadmeExamples.cs"))
             .Select(line => line.Trim())
             .ToList();
