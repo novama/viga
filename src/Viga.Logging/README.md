@@ -4,72 +4,47 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
 ![Dependencies none](https://img.shields.io/badge/Dependencies-none-2E7D32)
 
-Logging settings that bind from configuration, and redaction of sensitive data, independent of the logging library.
-[Viga.Logging.Serilog](https://www.nuget.org/packages/Viga.Logging.Serilog) turns these settings into a Serilog
-logger; this package depends on nothing, so model classes can mark sensitive properties without referencing Serilog.
+Logging settings and sensitive-value redaction without a dependency on a logging framework.
 
-## Install
+## Requirements
+
+.NET 10.
+
+## Installation
 
 ```shell
 dotnet add package Viga.Logging
 ```
 
-## Namespaces
+## Quick start
 
-| Namespace | Contents |
-| --- | --- |
-| `Viga.Logging` | `LoggingSettings` and the settings of each logger (console, file, Loki) and of redaction; `FatalLoggingException` |
-| `Viga.Logging.Redaction` | `[Sensitive]` for properties never to log; `SensitiveValueRedactor`, which decides what is sensitive and replaces it |
-
-## Settings
-
-```json
-"LoggingSettings": {
-  "AppName": "Billing",
-  "AppEnvironment": "Production",
-  "AppService": "Invoices",
-  "ConsoleLogger": { "LogEnabled": true, "LogLevel": "DEBUG", "Theme": "Literate" },
-  "FileLogger": { "LogEnabled": true, "LogFolder": "logs", "LogFileMaxBytes": 5242880, "LogFileBackupCount": 10 },
-  "LokiLogger": { "LogEnabled": true, "LokiBaseUrl": "http://loki:3100", "LogLevel": "WARNING" },
-  "SensitiveData": { "PropertyNamesToRedact": [ "employeeNumber" ] }
-}
-```
+Use the redactor directly in a .NET console application:
 
 ```csharp
-var settings = configuration.GetSection("LoggingSettings").Get<LoggingSettings>()!;
+using Viga.Logging;
+using Viga.Logging.Redaction;
+
+var redactor = new SensitiveValueRedactor(new SensitiveDataSettings());
+Console.WriteLine(redactor.RedactString("Contact user@example.com"));
 ```
 
-The keys are those of Novutils.Logging.Serilog 1.x, so existing settings files still bind. Levels accept the Novutils 1.x names
-(`VERBOSE`, `DEBUG`, `INFO`, `WARNING`, `ERROR`, `FATAL`) and the Serilog and Microsoft ones (`Information`, `Trace`,
-`Critical`, ...), in any case. Keep `LokiPassword` out of files in source control: environment variables
-(`LoggingSettings__LokiLogger__LokiPassword`) or a secret store bind the same way.
+## Usage and limits
 
-## Sensitive data
+The redactor recognizes sensitive property names and patterns in text. `[Sensitive]` marks model
+properties for integrations that honor it. This package does not intercept application logs;
+[Viga.Logging.Serilog](https://www.nuget.org/packages/Viga.Logging.Serilog) applies redaction to Serilog events.
 
-Redaction is on by default. It replaces with `***REDACTED***`:
+Configure `LoggingSettings` for console, file and Loki sinks, or use the redactor independently.
+Exception text is not redacted. Keep secrets out of exception messages, and load credentials from
+environment variables or a secret store. See the guide for defaults and customization.
 
-- the value of a property whose name is sensitive, at any depth: in the message, inside logged objects and under
-  dictionary keys. The default names cover passwords, tokens, secrets, keys, card data, bank account numbers, session
-  cookies, headers and national identity numbers; names are compared ignoring case, underscores and hyphens, so `apiKey`,
-  `api_key` and `API-KEY` match;
-- the value of a property marked with `[Sensitive]`, whatever its name;
-- email addresses, bearer tokens and card numbers that pass the Luhn check, found in any text.
+## Documentation
 
-```csharp
-public sealed class Payment
-{
-    public decimal Amount { get; set; }
+- [Usage guide](https://github.com/novama/viga/blob/main/docs/packages/logging.md)
+- [Changes and migration](https://github.com/novama/viga/blob/main/src/Viga.Logging/CHANGELOG.md)
 
-    [Sensitive]
-    public string Reference { get; set; } = "";
-}
-```
+## Support and license
 
-`PropertyNamesToRedact` adds names to the default ones; `UseDefaultPropertyNames: false` leaves only yours, and
-`EnablePatternRedactionInStrings: false` stops the search in text, for example to keep email addresses in support logs.
-The text of exceptions is not redacted: keep secrets out of exception messages.
-
-Microsoft's own approach classifies data with attributes and redacts it in the `Microsoft.Extensions.Logging` pipeline:
-[Microsoft.Extensions.Compliance.Redaction](https://learn.microsoft.com/dotnet/core/extensions/data-redaction). For
-Serilog alone, [Destructurama.Attributed](https://github.com/destructurama/attributed) masks attributed properties. This
-package adds names from configuration and the search in text.
+Report bugs or ask questions through [GitHub issues](https://github.com/novama/viga/issues).
+For security reports, follow the [security policy](https://github.com/novama/viga/blob/main/SECURITY.md).
+Licensed under [MIT](https://github.com/novama/viga/blob/main/LICENSE).

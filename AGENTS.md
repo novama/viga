@@ -10,7 +10,7 @@
   files. After changing a package version, run `dotnet restore --force-evaluate` and commit the
   updated `packages.lock.json` files.
 - Package versions come from tags `<PackageId>/v<semver>` (MinVer); release steps and order are in
-  the README's "Releasing" section.
+  [docs/releasing.md](docs/releasing.md).
 - Design decisions: `docs/adr/`. Measured operating-system behavior: `docs/platform-notes.md`;
   probe again before relying on a behavior that is not recorded there.
 
@@ -32,3 +32,13 @@
 5. Badges still true: the static badges at the top of each package `README.md` and of the root
    `README.md` name the target framework, platforms and main dependency versions (Serilog major,
    OpenCvSharp minor). Update them when those change.
+
+## README conventions
+
+- Keep the root README as a package index and each package README as an independent entry point:
+  purpose, accurate optional badges, requirements, installation, one useful quick start, essential
+  caveats, documentation links, support and license.
+- Link references only when they help installation or use. Keep unrelated project examples,
+  implementation provenance and test results out of READMEs.
+- Put detailed usage in `docs/packages/`, release steps in `docs/releasing.md` and platform evidence
+  in `docs/platform-notes.md`. Preserve security, permissions and platform restrictions.

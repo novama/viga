@@ -6,6 +6,10 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Focus the README on setup and quick start; move detailed usage into a linked package guide.
+
 ## [1.0.0] - 2026-12-06
 
 This package targets .NET 10 only. This package is new: it holds the settings that were in Novutils.Logging.Serilog
